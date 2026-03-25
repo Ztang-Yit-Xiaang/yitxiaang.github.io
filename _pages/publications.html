@@ -53,6 +53,28 @@ energy systems, and materials performance.
 
 <div>
 
+<h3>Matrix-Vector Trace Estimation with Hutch++</h3>
+<p>
+Research on scalable trace estimation for large matrices using randomized numerical linear algebra.
+The project studies the <strong>matrix–vector query model</strong>, where matrices are too large to form
+explicitly but matrix–vector products can be computed efficiently.
+</p>
+
+<p>
+The work implements several variants of the <strong>Hutch++ stochastic trace estimator</strong>,
+including adaptive Hutch++, non-adaptive NA-Hutch++, and Gaussian-Hutch++.
+These algorithms reduce the number of required matrix–vector queries from
+<em>O(1/ε²)</em> to <em>O(1/ε)</em> by combining low-rank approximation with randomized probing.
+</p>
+
+<p>
+The methods are applied to large graph datasets to estimate structural properties such as
+<strong>triangle counts</strong> using the identity
+<em>triangles = tr(B³) / 6</em>, where <em>B</em> is the adjacency matrix.
+Instead of computing <em>B³</em> explicitly, the project uses efficient
+matrix–vector operations and stochastic trace estimation to scale to large networks.
+</p>
+
 <h3>Randomized Sketching Algorithms for Large-Scale Linear Algebra</h3>
 <p>
 Independent study at the University of Minnesota exploring randomized sketching
