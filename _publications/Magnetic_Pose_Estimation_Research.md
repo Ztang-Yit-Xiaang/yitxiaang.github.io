@@ -2,8 +2,8 @@
 title: "Magnetic Pose Estimation Using Distributed Dipole Models"
 collection: publications
 permalink: /publication/magnetic-pose-estimation
-date: 2026-01-01
-venue: "Independent Research Project"
+date: 2025-06-20
+venue: "The Chinese University of Hong Kong Research Project"
 ---
 
 This project studies **magnetic pose estimation for flexible permanent magnets** using distributed dipole models and magnetic sensor arrays.
