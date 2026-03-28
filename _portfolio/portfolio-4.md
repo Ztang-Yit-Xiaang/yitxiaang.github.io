@@ -17,3 +17,7 @@ Main features include:
 - Data acquisition with Python and PyQt GUI
 
 The visualization system helps researchers analyze magnetic field patterns and debug pose estimation algorithms.
+
+## GitHub Repository
+
+<i class="fab fa-github"></i> [View on GitHub](https://github.com/Ztang-Yit-Xiaang/NeuroMagIK-Reverse-Neural-Modeling-3D-Magnetic-Pose-Reconstruction)

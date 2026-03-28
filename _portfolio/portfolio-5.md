@@ -31,7 +31,8 @@ Main features include:
 This project demonstrates how **randomized numerical linear algebra** enables scalable analysis of large datasets where traditional matrix computations would be computationally expensive.
 
 **GitHub repository:**  
-https://github.com/Ztang-Yit-Xiaang/Matrix-vector_queries_estimation
+
+<i class="fab fa-github"></i> [View on GitHub](https://github.com/Ztang-Yit-Xiaang/Matrix-vector_queries_estimation)
 
 ```mermaid
 flowchart LR

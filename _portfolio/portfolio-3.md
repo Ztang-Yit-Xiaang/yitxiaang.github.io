@@ -19,3 +19,7 @@ Major components include:
 Future directions include exploring **language models and LLM-based tools** to improve typing efficiency and dialect processing.
 
 The project contributes to the **digital preservation of minority languages and dialects**.
+
+## GitHub Repository
+
+<i class="fab fa-github"></i> [View on GitHub](https://github.com/Ztang-Yit-Xiaang/Ruianese_Tying_Method)

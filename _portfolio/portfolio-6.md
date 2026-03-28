@@ -71,7 +71,7 @@ while maximizing overall utility.
 The optimized tourist routes and travel paths can be explored in the interactive map below.
 
 <iframe
-src="images\tourist_routes_map.html"
+src="/images/tourist_routes_map.html"
 width="100%"
 height="600"
 style="border:none;">
@@ -93,15 +93,16 @@ F[Travel Time Matrix] --> E
 E --> G[Optimal Tourist Route]
 G --> H[Interactive Map Visualization]
 ```
-Technologies Used
-Python
-Optimization: Integer Programming / OR modeling
-Machine Learning: Linear Regression, Random Forest
-Data Sources: Yelp Open Dataset, Open-Meteo Weather API
-Visualization: Folium / Leaflet interactive maps
-GitHub Repository
+## Technologies Used
+- Python
+- Optimization: Integer Programming / OR modeling
+- Machine Learning: Linear Regression, Random Forest
+- Data Sources: Yelp Open Dataset, Open-Meteo Weather API
+- Visualization: Folium / Leaflet interactive maps
 
-https://github.com/Ztang-Yit-Xiaang
+## GitHub Repository
+
+<i class="fab fa-github"></i> [View on GitHub](https://github.com/Ztang-Yit-Xiaang/weather-aware-travel-itinerary-optimization)
 
 ---
 
@@ -130,10 +131,15 @@ weather-aware-itinerary-optimization
 └── report
     └── IE5533_project_report.pdf
 ```
-Then the iframe path works:
+Then Interactive tourist map:
 
 
-\images\tourist_routes_map.html
+<iframe
+src="/images/tourist_routes_map.html"
+width="100%"
+height="600"
+style="border:none;">
+</iframe>
 
 
 ---

@@ -24,3 +24,6 @@ Applications include:
 - Tactile sensing systems
 - Intelligent materials
 - Shape reconstruction of flexible magnetic structures
+## GitHub Repository
+
+<i class="fab fa-github"></i> [View on GitHub](https://github.com/Ztang-Yit-Xiaang/NeuroMagIK-Reverse-Neural-Modeling-3D-Magnetic-Pose-Reconstruction)
