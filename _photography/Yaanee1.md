@@ -1,6 +1,6 @@
 ---
 title: "菜菜的畢業照"
-image: "/assets/photos/quanzhou-1.jpg"
+image: "/assets/photos/Yaanee-1.jpg"
 location: "Hang Chow, Che Kiang, China"
 date: 2025-06-15
 ---
