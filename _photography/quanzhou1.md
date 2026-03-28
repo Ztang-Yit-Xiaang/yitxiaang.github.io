@@ -1,7 +1,7 @@
 ---
 title: "泉州惠傢女"
 image: "/assets/photos/quanzhou-1.jpg"
-location: "Quanzhou, Fujian, China"
+location: "Tsuan Chow, Fujian, China"
 date: 2025-06-20
 ---
 
