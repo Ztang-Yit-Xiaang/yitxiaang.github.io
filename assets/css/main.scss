@@ -140,7 +140,7 @@
 .masthead__menu-item.has-dropdown .dropdown-menu {
   display: none;
   position: absolute;
-  top: calc(100% + 6px);
+  top: 100%;
   left: 0;
   min-width: 220px;
   margin: 0;
@@ -148,7 +148,7 @@
   list-style: none;
   background: #ffffff;
   border: 1px solid #dddddd;
-  border-radius: 8px;
+  border-radius: 0 0 8px 8px;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
   z-index: 9999;
 }
@@ -175,7 +175,10 @@
 .masthead__menu-item.has-dropdown:focus-within .dropdown-menu {
   display: block;
 }
-
+.masthead__menu-item.has-dropdown > a {
+  position: relative;
+  z-index: 10000;
+}
 .research-intro {
   margin-bottom: 2rem;
   font-size: 1.08rem;
