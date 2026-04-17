@@ -150,7 +150,7 @@
   border: 1px solid #dddddd;
   border-radius: 0 0 8px 8px;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
-  z-index: 9999;
+  z-index: 10001;
 }
 
 .masthead__menu-item.has-dropdown .dropdown-menu li {
@@ -164,6 +164,7 @@
   white-space: nowrap;
   text-decoration: none;
   color: #333;
+  font-weight: normal;
 }
 
 .masthead__menu-item.has-dropdown .dropdown-menu li a:hover {
@@ -179,6 +180,20 @@
   position: relative;
   z-index: 10000;
 }
+
+.masthead__menu-item.selected > a {
+  color: var(--global-text-color);
+  font-weight: 700;
+  border-bottom: 2px solid var(--global-text-color);
+  pointer-events: none;
+  cursor: default;
+}
+
+.masthead__menu-item.selected > a:hover {
+  color: var(--global-text-color);
+  border-bottom: 2px solid var(--global-text-color);
+}
+
 .research-intro {
   margin-bottom: 2rem;
   font-size: 1.08rem;
