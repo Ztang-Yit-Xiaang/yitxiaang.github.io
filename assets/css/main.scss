@@ -156,3 +156,24 @@
 .masthead__menu-item.dropdown:hover .dropdown-menu {
   display: block;
 }
+
+.greedy-nav .visible-links > li.has-dropdown > ul {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 4px;
+  padding-left: 0;
+  border-top: 1px solid #eee;
+}
+
+.greedy-nav .visible-links > li.has-dropdown > ul li {
+  list-style: none;
+}
+
+.greedy-nav .visible-links > li.has-dropdown > ul li a {
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.greedy-nav .visible-links > li.has-dropdown > ul li a:hover {
+  color: #000;
+}
