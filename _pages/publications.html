@@ -1,7 +1,7 @@
 ---
 layout: archive
 title: "Research"
-permalink: /publications/
+permalink: /research/publications/
 author_profile: true
 ---
 
@@ -48,71 +48,4 @@ energy systems, and materials performance.
 
 </ul>
 
-<h2>Current Research</h2>
-<hr>
 
-<div>
-
-<h3>Matrix-Vector Trace Estimation with Hutch++</h3>
-<p>
-Research on scalable trace estimation for large matrices using randomized numerical linear algebra.
-The project studies the <strong>matrix–vector query model</strong>, where matrices are too large to form
-explicitly but matrix–vector products can be computed efficiently.
-</p>
-
-<p>
-The work implements several variants of the <strong>Hutch++ stochastic trace estimator</strong>,
-including adaptive Hutch++, non-adaptive NA-Hutch++, and Gaussian-Hutch++.
-These algorithms reduce the number of required matrix–vector queries from
-<em>O(1/ε²)</em> to <em>O(1/ε)</em> by combining low-rank approximation with randomized probing.
-</p>
-
-<p>
-The methods are applied to large graph datasets to estimate structural properties such as
-<strong>triangle counts</strong> using the identity
-<em>triangles = tr(B³) / 6</em>, where <em>B</em> is the adjacency matrix.
-Instead of computing <em>B³</em> explicitly, the project uses efficient
-matrix–vector operations and stochastic trace estimation to scale to large networks.
-</p>
-
-<h3>Weather-Aware Travel Urban Iteration Optimization</h3>
-<p>
-Independent research project at the University of Minnesota focused on developing a 
-data-driven itinerary optimization framework for urban tourism planning. The project 
-integrates machine learning and operations research to recommend optimal travel routes 
-under real-world constraints such as travel time, weather conditions, congestion, and 
-limited time budgets.
-</p>
-
-<p>
-The system combines attraction utility modeling using Yelp data, weather-aware congestion 
-estimation, and integer optimization for route planning. Core components include utility 
-scoring based on ratings and review counts, predictive waiting-time models, and a 
-profit-maximizing orienteering formulation to select and sequence attractions while 
-maximizing visitor utility.
-</p>
-
-<h3>Randomized Sketching Algorithms for Large-Scale Linear Algebra</h3>
-<p>
-Independent study at the University of Minnesota exploring randomized sketching
-and sampling techniques for scalable machine learning and numerical linear algebra.
-Current work includes leverage score sampling, CountSketch, subspace embeddings,
-and the <strong>Hutch++ algorithm</strong> for fast trace estimation in large matrices.
-</p>
-
-<h3>Magnetic Pose Estimation Using Distributed Dipole Models</h3>
-<p>
-Research on estimating the pose of flexible permanent magnets using magnetic sensor arrays.
-The work focuses on solving nonlinear inverse problems, distributed dipole modeling,
-and real-time sensor data processing.
-</p>
-
-<h3>Wenzhounese Input Method and Language Technology</h3>
-<p>
-Development of a digital input method for the Wenzhounese (溫州話) dialect aimed at
-supporting computational access to underrepresented languages. The project involves
-designing a Rime-based input schema, phonetic representation of dialectal pronunciation,
-and exploration of language technologies and LLM-based tools for dialect preservation.
-</p>
-
-</div>
