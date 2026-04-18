@@ -1,74 +1,65 @@
 ---
-title: "Weather-Aware Urban Attraction Optimization"
+title: "Weather-Aware Travel Itinerary Optimization"
 collection: portfolio
-permalink: /portfolio/weather-aware-attraction-optimization
-date: 2026-03-01
+permalink: /portfolio/weather-aware-travel-itinerary-optimization
+redirect_from:
+  - /portfolio/weather-aware-attraction-optimization/
+date: 2026-04-17
 ---
 
-This project develops a **data-driven itinerary optimization framework** for urban tourism planning under real-world constraints.
+This project develops a **weather-aware itinerary optimization framework** for tourist trip planning under real-world constraints. The work began as a **single-day route optimizer** for urban attractions and was later extended into a **multi-day Gurobi model** with hotel selection, traveler profiles, and overnight routing decisions.
 
-Urban visitors must choose attractions while facing **limited time budgets, travel delays, waiting times, and weather variability**. Traditional recommendation systems rank attractions independently but ignore **travel costs and route feasibility**.
+Using Yelp business and review data, Open-Meteo weather signals, and geographic travel-time estimates, the system scores attractions by quality and popularity, predicts congestion-aware waiting time, and then solves for feasible routes that balance utility against travel and crowding costs.
 
-This project integrates **machine learning and operations research** to construct an optimization-based system that recommends **optimal tourist routes maximizing overall visitor utility**.
+The original attraction utility model is based on:
 
-The framework consists of three main components:
+$$
+U_i = \text{rating}_i \cdot \log(\text{review count}_i)
+$$
 
-1. **Attraction Utility Modeling**
+and the waiting-time component is modeled as a weather- and calendar-dependent function \(W_i(t)\). In the **single-day formulation**, the itinerary is chosen with an orienteering-style objective:
 
-   Each attraction is assigned a baseline utility score using Yelp data:
+$$
+\max \sum_i U_i x_i
+- \alpha \sum_i W_i(t_i)x_i
+- \beta \sum_{i,j} d_{ij} y_{ij},
+$$
 
-   $$
-   U_i = rating_i \cdot \log(\text{review count}_i)
-   $$
+subject to time-budget and route-feasibility constraints.
 
-   This captures both **quality (rating)** and **popularity (review volume)**.
+The later **multi-day extension** upgrades the problem into a TTDP/OPHS-style formulation. Attractions use normalized utility and waiting terms, while hotels become decision nodes across multiple outings:
 
-2. **Congestion and Waiting-Time Modeling**
+$$
+\tilde{u}_i = \frac{u_i - \min_j u_j}{\max_j u_j - \min_j u_j},
+\qquad
+\tilde{w}_i = \frac{w_i - \min_j w_j}{\max_j w_j - \min_j w_j}.
+$$
 
-   Expected waiting time at attraction \(i\) is modeled as
+For each traveler profile, the Gurobi model selects attractions, orders visits across days, chooses hotels, and penalizes overnight switching:
 
-   $$
-   W_i(t) = f(\text{hour}, \text{day-of-week}, \text{weather})
-   $$
+$$
+\max \;
+\sum_{d=1}^{K}\sum_{i \in A} \alpha_p \tilde{u}_i x_{id}
+- \sum_{d=1}^{K}\sum_{i \in A} \beta_p \tilde{w}_i x_{id}
+- \sum_{d=1}^{K}\sum_{h \in H} \eta_p r_h y_{hd}
+- \sum_{d=1}^{K-1}\sum_{h,g \in H} \lambda_p \tau^{H}_{hg} z_{hgd}.
+$$
 
-   where weather features (rain, temperature) and temporal patterns influence congestion.
-
-3. **Route Optimization**
-
-   The final itinerary is determined using an **integer optimization formulation** similar to the **orienteering problem**:
-
-   $$
-   \max \sum_{i} U_i x_i
-   - \alpha \sum_i W_i(t_i)x_i
-   - \beta \sum_{i,j} d_{ij}y_{ij}
-   $$
-
-   subject to travel time and time-budget constraints.
-
-The model simultaneously decides:
-
-- which attractions to visit
-- the order of visits
-- the optimal travel route
-
-while maximizing overall utility.
-
----
+This extension produces a richer itinerary system with **relaxed**, **balanced**, and **explorer** profiles, multi-day outing layers, and hotel-aware route visualization.
 
 ## Key Features
 
 - Utility modeling using **Yelp business ratings and review counts**
 - **Weather-aware congestion estimation**
 - Construction of a **travel-time matrix** using geographic coordinates
-- **Integer programming formulation** for route optimization
-- Integration of **machine learning predictions and OR optimization**
-- Interactive visualization of optimized tourist routes
+- **Single-day route optimization** for feasible sightseeing plans
+- **Multi-day Gurobi optimization** with hotel selection and switching penalties
+- Integration of **machine learning predictions and operations research**
+- Interactive visualization of optimized tourist routes for both versions
 
----
+## Original Single-Day Interactive Map
 
-## Interactive Route Visualization
-
-The optimized tourist routes and travel paths can be explored in the interactive map below.
+The original prototype solves a **single-day sightseeing problem** and renders the optimized route in the HTML map below.
 
 <iframe
 src="/images/tourist_routes_map.html"
@@ -77,69 +68,24 @@ height="600"
 style="border:none;">
 </iframe>
 
----
+## Multi-Day Gurobi Extension
 
-## System Architecture
+I later extended the original system into a **multi-day itinerary optimizer** that supports hotel selection, overnight routing, and traveler-profile comparisons. That extension is saved as [tourist_routes_map_gurobi.html](/Users/chenyixin/Documents/myWebsite/ztang-yit-xiaang.github.io/images/tourist_routes_map_gurobi.html:1) in the `images` folder and is embedded below.
 
-```mermaid
-flowchart LR
+<iframe
+src="/images/tourist_routes_map_gurobi.html"
+width="100%"
+height="720"
+style="border:none;">
+</iframe>
 
-A[Yelp Business Dataset] --> B[Attraction Utility Model]
-C[Weather Data] --> D[Congestion Prediction]
-B --> E[Optimization Model]
-D --> E
-F[Travel Time Matrix] --> E
-
-E --> G[Optimal Tourist Route]
-G --> H[Interactive Map Visualization]
-```
 ## Technologies Used
 - Python
-- Optimization: Integer Programming / OR modeling
-- Machine Learning: Linear Regression, Random Forest
-- Data Sources: Yelp Open Dataset, Open-Meteo Weather API
+- Optimization: Integer Programming, mixed-integer optimization, Gurobi
+- Machine Learning: XGBoost and predictive congestion modeling
+- Data Sources: Yelp Open Dataset, Open-Meteo Weather API, OpenStreetMap
 - Visualization: Folium / Leaflet interactive maps
 
 ## GitHub Repository
 
 <i class="fab fa-github"></i> [View on GitHub](https://github.com/Ztang-Yit-Xiaang/weather-aware-travel-itinerary-optimization)
-
----
-
-### Important repo structure
-
-Your GitHub repo should look like:
-```
-weather-aware-itinerary-optimization
-│
-├── README.md
-├── requirements.txt
-│
-├── notebook
-│   └── itinerary_optimization_pipeline.ipynb
-│
-├── data
-│   ├── yelp_business.json
-│   ├── yelp_review.json
-│   └── weather_data.csv
-│
-├── results
-│   ├── attraction_map.png
-│   ├── travel_time_matrix.csv
-│   └── itinerary_outputs
-│
-└── report
-    └── IE5533_project_report.pdf
-```
-Then Interactive tourist map:
-
-
-<iframe
-src="/images/tourist_routes_map.html"
-width="100%"
-height="600"
-style="border:none;">
-</iframe>
-
-
----

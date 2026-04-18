@@ -5,13 +5,9 @@ permalink: /portfolio/fer-representation-transfer-attention
 date: 2026-04-01
 ---
 
-## Project Overview
+This project studies **how representation transfer changes both accuracy and attention behavior in facial expression recognition (FER)**. By comparing CNNs trained from scratch, transfer-learning pipelines, and Vision Transformers on FER2013, the work asks not only which model performs best, but also **which facial regions each model actually relies on** when predicting emotion.
 
-This project investigates **how pretrained representations influence attention patterns and feature learning in facial expression recognition (FER)**.
-
-We compare **CNNs trained from scratch**, **transfer learning models**, and **Vision Transformers** to understand how different architectures capture **emotion-relevant facial regions**.
-
-In addition to standard FER training, the project introduces a **quantitative attention analysis framework** and an **attention-guided training objective** to evaluate and improve model interpretability.
+Beyond standard FER benchmarking, the project introduces a **quantitative attention analysis framework** and an **attention-guided training objective** to measure and improve interpretability. The main goal is to connect recognition performance with semantically meaningful visual evidence rather than treating explanation quality as an afterthought.
 
 🔗 **Project Repository:**  
 [https://github.com/RohitPoduval1/csci5527-project](https://github.com/RohitPoduval1/csci5527-project)
