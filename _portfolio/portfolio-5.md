@@ -3,6 +3,7 @@ title: "Matrix-Vector Trace Estimation with Hutch++"
 collection: portfolio
 permalink: /portfolio/hutchpp-trace-estimation
 date: 2026-03-01
+mathjax: true
 ---
 
 This project implements **randomized trace estimation algorithms** for large matrices using the **matrix–vector query model**.
