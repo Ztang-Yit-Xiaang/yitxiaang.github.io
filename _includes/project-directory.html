@@ -1,0 +1,26 @@
+{% include base_path %}
+{% assign portfolio_posts = site.portfolio | sort: "date" | reverse %}
+
+<div class="project-directory">
+{% for post in portfolio_posts %}
+  {% assign preview = post.excerpt | strip_html | strip_newlines | truncate: 220 %}
+  <details class="project-accordion">
+    <summary>
+      <span class="project-accordion__title">{{ post.title }}</span>
+      {% if post.date %}
+        <p class="project-accordion__meta">{{ post.date | date: "%B %d, %Y" }}</p>
+      {% endif %}
+      {% if preview != "" %}
+        <p class="project-accordion__preview">{{ preview }}</p>
+      {% endif %}
+    </summary>
+
+    <div class="project-scroll">
+      <div class="project-accordion__actions">
+        <a class="project-link" href="{{ base_path }}{{ post.url }}">Open Full Project Page</a>
+      </div>
+      {{ post.content | markdownify }}
+    </div>
+  </details>
+{% endfor %}
+</div>

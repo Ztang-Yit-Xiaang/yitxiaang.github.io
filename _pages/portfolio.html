@@ -13,36 +13,11 @@ This portfolio highlights selected research projects, software systems, and tech
 The projects below focus on <strong>scientific computing, optimization, sensing systems, algorithm design, and language technology</strong>, 
 with an emphasis on building practical tools, data-driven decision systems, and experimental software.
 </p>
+<p class="directory-note">
+Expand any project to read it inline. Longer entries stay inside a scrollable panel so the page remains easy to browse.
+</p>
 </div>
 
 <hr>
 
-<div class="portfolio-list">
-
-{% assign portfolio_posts = site.portfolio | sort: "date" | reverse %}
-{% for post in portfolio_posts %}
-  <div class="portfolio-item" style="margin-bottom:2em;">
-    <h3>
-      <a href="{{ base_path }}{{ post.url }}">{{ post.title }}</a>
-    </h3>
-
-    {% if post.date %}
-      <p style="color:#777;font-size:0.9em;">
-        {{ post.date | date: "%Y" }}
-      </p>
-    {% endif %}
-
-    {% if post.excerpt %}
-      <p>{{ post.excerpt }}</p>
-    {% endif %}
-
-    <a href="{{ base_path }}{{ post.url }}">
-      Learn more →
-    </a>
-  </div>
-
-  <hr>
-
-{% endfor %}
-
-</div>
+{% include project-directory.html %}

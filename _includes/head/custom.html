@@ -14,4 +14,190 @@
 <link rel="icon" href="/images/favicon.ico"/>
 <meta name="theme-color" content="#ffffff"/>
 
+<style>
+  .directory-intro,
+  .blog-intro {
+    margin-bottom: 1.5rem;
+  }
+
+  .directory-note,
+  .blog-note {
+    color: #5f6368;
+    font-size: 0.98rem;
+    margin-top: 0.4rem;
+  }
+
+  .project-directory,
+  .blog-grid {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+
+  .blog-grid {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  }
+
+  .project-accordion,
+  .blog-card {
+    background: #ffffff;
+    border: 1px solid #e6e8eb;
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    overflow: hidden;
+  }
+
+  .project-accordion summary {
+    cursor: pointer;
+    list-style: none;
+    padding: 1rem 1.2rem;
+    position: relative;
+  }
+
+  .project-accordion summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .project-accordion summary::after {
+    content: "Expand";
+    position: absolute;
+    top: 1rem;
+    right: 1.2rem;
+    font-size: 0.82rem;
+    color: #3b82f6;
+    font-weight: 600;
+  }
+
+  .project-accordion[open] summary::after {
+    content: "Collapse";
+  }
+
+  .project-accordion__title {
+    display: block;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #111827;
+    line-height: 1.35;
+    padding-right: 5rem;
+  }
+
+  .project-accordion__meta,
+  .blog-card__meta {
+    margin: 0.35rem 0 0;
+    color: #6b7280;
+    font-size: 0.9rem;
+  }
+
+  .project-accordion__preview,
+  .blog-card__excerpt {
+    color: #374151;
+    margin-top: 0.7rem;
+  }
+
+  .project-scroll {
+    border-top: 1px solid #edf0f2;
+    max-height: 32rem;
+    overflow-y: auto;
+    padding: 1.1rem 1.2rem 1.25rem;
+    scroll-behavior: smooth;
+  }
+
+  .project-scroll iframe {
+    width: 100%;
+    min-height: 500px;
+    border: none;
+  }
+
+  .project-scroll img,
+  .blog-card img {
+    border-radius: 10px;
+  }
+
+  .project-accordion__actions,
+  .blog-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .project-link {
+    display: inline-block;
+    padding: 0.55rem 0.9rem;
+    border-radius: 999px;
+    border: 1px solid #d7dce2;
+    color: #111827;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.18s ease;
+  }
+
+  .project-link:hover {
+    text-decoration: none;
+    border-color: #2563eb;
+    color: #2563eb;
+  }
+
+  .project-chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-top: 0.85rem;
+  }
+
+  .project-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    font-size: 0.78rem;
+    font-weight: 600;
+  }
+
+  .blog-card {
+    padding: 1.15rem;
+  }
+
+  .blog-card__title {
+    margin: 0.25rem 0 0;
+    font-size: 1.15rem;
+    line-height: 1.35;
+  }
+
+  .blog-card__title a {
+    color: #111827;
+    text-decoration: none;
+  }
+
+  .blog-card__title a:hover {
+    color: #2563eb;
+  }
+
+  .blog-card__excerpt p:last-child {
+    margin-bottom: 0;
+  }
+
+  @media (max-width: 768px) {
+    .project-accordion summary::after {
+      position: static;
+      display: block;
+      margin-top: 0.6rem;
+    }
+
+    .project-accordion__title {
+      padding-right: 0;
+    }
+
+    .project-scroll {
+      max-height: 26rem;
+    }
+
+    .project-scroll iframe {
+      min-height: 420px;
+    }
+  }
+</style>
+
 <!-- end custom head snippets -->
