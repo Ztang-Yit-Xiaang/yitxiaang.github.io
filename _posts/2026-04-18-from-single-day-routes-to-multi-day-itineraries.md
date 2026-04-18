@@ -17,4 +17,4 @@ I also found it useful to separate different traveler styles. A relaxed traveler
 
 The visualization side became much more meaningful after this extension. The original HTML map still matters because it shows the first single-day route idea clearly. But the newer Gurobi map captures what I actually wanted from the beginning: a planning tool that can compare multi-day behavior, hotel choices, and outing structure in one place.
 
-My next step is to keep improving the realism of the model. The current system already combines Yelp, Open-Meteo, and OpenStreetMap data, but there is still room to make the travel-time assumptions and crowd modeling more adaptive.
+My next step is to keep improving the realism of the model. The current system already combines Yelp, Open-Meteo, and OpenStreetMap data, but there is still room to make the travel-time assumptions and crowd modeling more adaptive. Also, I want to make multi-places like a road trip if that is possible.
