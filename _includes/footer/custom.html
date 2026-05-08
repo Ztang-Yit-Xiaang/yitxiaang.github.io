@@ -9,8 +9,45 @@
 <!-- Support for Mermaid -->
 <script type="module">
     import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
-    mermaid.initialize({startOnLoad:true, theme:'default'});
-    await mermaid.run({querySelector:'code.language-mermaid'});
+    mermaid.initialize({startOnLoad:false, theme:'default'});
+
+    async function renderMath(root) {
+        if (window.MathJax && window.MathJax.typesetPromise) {
+            await window.MathJax.typesetPromise([root]);
+        }
+    }
+
+    async function renderMermaid(root) {
+        const blocks = Array.from(root.querySelectorAll('code.language-mermaid')).filter((node) => {
+            return !node.dataset.mermaidProcessed &&
+                !node.closest('details.project-accordion:not([open])');
+        });
+
+        if (!blocks.length) return;
+
+        blocks.forEach((node) => {
+            node.dataset.mermaidProcessed = 'true';
+        });
+
+        await mermaid.run({nodes: blocks});
+    }
+
+    async function renderRichContent(root) {
+        await renderMath(root);
+        await renderMermaid(root);
+    }
+
+    window.addEventListener('load', async () => {
+        await renderRichContent(document.body);
+
+        document.querySelectorAll('details.project-accordion').forEach((detail) => {
+            detail.addEventListener('toggle', async () => {
+                if (detail.open) {
+                    await renderRichContent(detail);
+                }
+            });
+        });
+    });
 </script>
 
 <!-- end custom footer snippets -->
