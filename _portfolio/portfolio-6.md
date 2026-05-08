@@ -56,6 +56,10 @@ This extension produces a richer itinerary system with **relaxed**, **balanced**
 - **Multi-day Gurobi optimization** with hotel selection and switching penalties
 - Integration of **machine learning predictions and operations research**
 - Interactive visualization of optimized tourist routes for both versions
+- Open-data enrichment for sparse-city and multi-city planning
+- Hierarchical California trip planning across gateway cities and base cities
+- Hybrid bandit + small Gurobi repair experiments for adaptive route search
+- Production map validation and method-comparison dashboard outputs
 
 ## Original Single-Day Interactive Map
 
@@ -70,7 +74,7 @@ style="border:none;">
 
 ## Multi-Day Gurobi Extension
 
-I later extended the original system into a **multi-day itinerary optimizer** that supports hotel selection, overnight routing, and traveler-profile comparisons. That extension is saved as [tourist_routes_map_gurobi.html](/Users/chenyixin/Documents/myWebsite/ztang-yit-xiaang.github.io/images/tourist_routes_map_gurobi.html:1) in the `images` folder and is embedded below.
+I later extended the original system into a **multi-day itinerary optimizer** that supports hotel selection, overnight routing, and traveler-profile comparisons. That extension is saved as `tourist_routes_map_gurobi.html` in the website `images` folder and is embedded below.
 
 <iframe
 src="/images/tourist_routes_map_gurobi.html"
@@ -79,12 +83,110 @@ height="720"
 style="border:none;">
 </iframe>
 
+## Updated Research and Production Pipeline
+
+After completing the original single-city and multi-day Gurobi versions, I reorganized the project into a more production-compatible pipeline. The updated system keeps the same core idea—weather-aware utility maximization—but adds a broader data layer, a hierarchical planner, adaptive route-search experiments, and stronger evaluation artifacts.
+
+The current pipeline can be summarized as:
+
+1. **Data enrichment layer**  
+   Combines Yelp, OpenStreetMap, Open-Meteo, and curated social-must-go landmarks. This helps the system work better when a city has limited Yelp coverage.
+
+2. **Prediction and feature layer**  
+   Builds utility, waiting-time, visit-duration, cost, hotel-quality, social-score, and data-confidence features.
+
+3. **Optimization layer**  
+   Uses Gurobi for multi-day attraction selection, hotel selection, day allocation, and route ordering under time, budget, travel, and overnight-switching constraints.
+
+4. **Adaptive decision layer**  
+   Tests contextual bandit ideas by letting the system choose promising route-search strategies before using small Gurobi repairs.
+
+5. **Visualization and validation layer**  
+   Exports route-stop tables, method-comparison tables, interactive Folium maps, and validation reports to check whether the final map contains the expected routes and layers.
+
+## Latest Extension: Hierarchical California Trip Planner
+
+The newest extension moves beyond a single-city itinerary and treats the trip as a **hierarchical multi-city planning problem**. Instead of directly solving one very large route problem, the system first decides the high-level trip structure and then solves smaller local routing problems.
+
+At a high level:
+
+$$
+\text{Gateway cities}
+\rightarrow
+\text{base-city day allocation}
+\rightarrow
+\text{daily POI bundles}
+\rightarrow
+\text{local route optimization}
+\rightarrow
+\text{interactive map}
+$$
+
+This structure makes the model more practical because the planner can compare routes such as San Francisco to Los Angeles, allocate days across cities like Monterey, Santa Barbara, and San Luis Obispo, and then optimize daily attraction visits within each base city.
+
+The updated planner also adds:
+
+- **Sparse-city robustness:** cities with less Yelp data are not automatically discarded; the system uses open-data signals, category priors, and data-confidence scores.
+- **Social must-go landmarks:** curated landmarks such as Golden Gate Bridge, Stanford Main Quad, Hollywood Walk of Fame, Griffith Observatory, Bixby Creek Bridge, and Stearns Wharf can be treated as high-social-value candidates.
+- **Budget estimation:** hotels, attractions, food, fuel, parking, and local transportation are summarized into low, expected, and high budget ranges.
+- **Method comparison:** the project compares a hierarchical Gurobi pipeline, a hierarchical greedy baseline, and a hybrid bandit + Gurobi repair pipeline.
+
+## Adaptive Bandit + Gurobi Route Search
+
+To make the project more research-oriented, I added an adaptive decision-making extension inspired by contextual bandits. The motivation is that itinerary quality depends on uncertain context, such as weather, congestion, city coverage, and social attraction value.
+
+Instead of using only one fixed route-search rule, the bandit layer tests different route-construction strategies, learns which strategies perform well, and then sends promising candidate bundles to a smaller Gurobi route solver.
+
+Conceptually:
+
+$$
+\text{Context}
+\rightarrow
+\text{bandit strategy selection}
+\rightarrow
+\text{candidate POI bundle}
+\rightarrow
+\text{small Gurobi route repair}
+\rightarrow
+\text{realized route score}
+$$
+
+This does not replace the main Gurobi optimizer. Instead, it acts as an adaptive search layer that can help generate better candidate routes under uncertainty.
+
+## Evaluation and Validation
+
+The updated project includes a more complete evaluation layer. In addition to showing the optimized route, the pipeline now writes comparison and validation artifacts such as:
+
+- total utility
+- selected attraction count
+- travel time and route distance
+- estimated budget use
+- diversity score
+- must-go coverage ratio
+- runtime and optimality gap when available
+- route feasibility
+- map-layer validation status
+
+This makes the project easier to present as a publishable or resume-level system because it is no longer only a visualization demo; it has measurable comparisons between decision methods.
+
+## Production-Scale Interactive Map
+
+The production extension exports a hierarchical California trip map. After saving the generated HTML file into the website `images` folder, it can be embedded as:
+
+<iframe
+src="/images/production_hierarchical_trip_map.html"
+width="100%"
+height="760"
+style="border:none;">
+</iframe>
+
 ## Technologies Used
 - Python
-- Optimization: Integer Programming, mixed-integer optimization, Gurobi
-- Machine Learning: XGBoost and predictive congestion modeling
-- Data Sources: Yelp Open Dataset, Open-Meteo Weather API, OpenStreetMap
-- Visualization: Folium / Leaflet interactive maps
+- Optimization: Integer Programming, mixed-integer optimization, hierarchical decomposition, Gurobi
+- Machine Learning: XGBoost waiting-time prediction and contextual bandit experiments
+- Data Sources: Yelp Open Dataset, Open-Meteo Weather API, OpenStreetMap, curated social-must-go landmarks
+- Evaluation: greedy baseline, hierarchical Gurobi comparison, hybrid bandit + Gurobi repair benchmark, sensitivity analysis
+- Visualization: Folium / Leaflet interactive maps and production map validation
 
 ## GitHub Repository
 
