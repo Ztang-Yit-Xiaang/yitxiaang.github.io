@@ -57,9 +57,10 @@ This extension produces a richer itinerary system with **relaxed**, **balanced**
 - Integration of **machine learning predictions and operations research**
 - Interactive visualization of optimized tourist routes for both versions
 - Open-data enrichment for sparse-city and multi-city planning
-- Hierarchical California trip planning across gateway cities and base cities
+- Hierarchical trip planning across gateway cities, base cities, and nature regions
+- Interest-profile controls for nature, city, culture, and history preferences
 - Hybrid bandit + small Gurobi repair experiments for adaptive route search
-- Production map validation and method-comparison dashboard outputs
+- Lightweight share map, production map validation, and method-comparison outputs
 
 ## Original Single-Day Interactive Map
 
@@ -83,7 +84,7 @@ height="720"
 style="border:none;">
 </iframe>
 
-## Updated Research and Production Pipeline
+## Current Research and Production Pipeline
 
 After completing the original single-city and multi-day Gurobi versions, I reorganized the project into a more production-compatible pipeline. The updated system keeps the same core idea—weather-aware utility maximization—but adds a broader data layer, a hierarchical planner, adaptive route-search experiments, and stronger evaluation artifacts.
 
@@ -102,11 +103,11 @@ The current pipeline can be summarized as:
    Tests contextual bandit ideas by letting the system choose promising route-search strategies before using small Gurobi repairs.
 
 5. **Visualization and validation layer**  
-   Exports route-stop tables, method-comparison tables, interactive Folium maps, and validation reports to check whether the final map contains the expected routes and layers.
+   Exports route-stop tables, method-comparison tables, lightweight share maps, production Folium maps, and validation reports to check whether each map contains the expected routes and layers.
 
-## Latest Extension: Hierarchical California Trip Planner
+## Latest Extension: Nature-Aware Hierarchical Planner
 
-The newest extension moves beyond a single-city itinerary and treats the trip as a **hierarchical multi-city planning problem**. Instead of directly solving one very large route problem, the system first decides the high-level trip structure and then solves smaller local routing problems.
+The newest extension moves beyond a single-city itinerary and treats travel planning as a **hierarchical, nature-aware, multi-region optimization problem**. Instead of directly solving one very large route model, the system first decides the high-level trip structure and then solves smaller local routing problems.
 
 At a high level:
 
@@ -115,6 +116,8 @@ $$
 \rightarrow
 \text{base-city day allocation}
 \rightarrow
+\text{nature-region selection}
+\rightarrow
 \text{daily POI bundles}
 \rightarrow
 \text{local route optimization}
@@ -122,36 +125,45 @@ $$
 \text{interactive map}
 $$
 
-This structure makes the model more practical because the planner can compare routes such as San Francisco to Los Angeles, allocate days across cities like Monterey, Santa Barbara, and San Luis Obispo, and then optimize daily attraction visits within each base city.
+The project now separates **pace** from **interest**. The `traveler_profile` still controls how aggressively the system plans the trip through relaxed, balanced, and explorer profiles. A separate `interest_profile` controls the preference mix across nature, city, culture, and history. This makes it possible to model a relaxed nature-heavy traveler, an explorer with city-heavy preferences, or a balanced traveler who wants a mix of parks, cultural landmarks, and urban attractions.
+
+The nature-aware layer treats large outdoor destinations as first-class planning units instead of forcing every park to behave like a single point of interest. For example, Yosemite can be represented as a nature region with gateway bases such as Mariposa, Oakhurst, Fresno, and Yosemite Valley. The optimizer can allocate days to the region, choose practical bases, and then evaluate visitable stops inside the selected region.
+
+Supported scenario families now include:
+
+- **California Coast**
+- **California Statewide Nature**
+- **Las Vegas + National Parks**
+- **New York City + Nature**
 
 The updated planner also adds:
 
 - **Sparse-city robustness:** cities with less Yelp data are not automatically discarded; the system uses open-data signals, category priors, and data-confidence scores.
+- **Nature-region reasoning:** national parks, state parks, protected areas, scenic viewpoints, gateway bases, and pass-through scenic stops can be modeled separately.
+- **Why-not-selected explanations:** skipped regions receive compact reason codes such as scenario restriction, excessive inland detour, insufficient trip days, weather risk, or budget and time conflicts.
 - **Social must-go landmarks:** curated landmarks such as Golden Gate Bridge, Stanford Main Quad, Hollywood Walk of Fame, Griffith Observatory, Bixby Creek Bridge, and Stearns Wharf can be treated as high-social-value candidates.
 - **Budget estimation:** hotels, attractions, food, fuel, parking, and local transportation are summarized into low, expected, and high budget ranges.
 - **Method comparison:** the project compares a hierarchical Gurobi pipeline, a hierarchical greedy baseline, and a hybrid bandit + Gurobi repair pipeline.
 
+## Interest-Aware Utility
+
+The interest model represents traveler preference as a bar:
+
+$$
+p = [p_\text{nature}, p_\text{city}, p_\text{culture}, p_\text{history}],
+\qquad
+\sum_k p_k = 1.
+$$
+
+Each candidate stop has a matching attribute vector, and the preference fit is computed as \(p^\top a_i\). When interest mode is enabled, the system adjusts the base POI value with interest fit, park bonuses, weather sensitivity, seasonality risk, and detour penalties. When interest mode is disabled, the original California coast workflow remains backward compatible.
+
+The browser preview can update interest scores instantly for exploration, while full optimized routes are generated by rerunning the Python pipeline with the selected configuration.
+
 ## Adaptive Bandit + Gurobi Route Search
 
-To make the project more research-oriented, I added an adaptive decision-making extension inspired by contextual bandits. The motivation is that itinerary quality depends on uncertain context, such as weather, congestion, city coverage, and social attraction value.
+To make the project more research-oriented, I added an adaptive decision-making extension inspired by contextual bandits. The motivation is that itinerary quality depends on uncertain context, such as weather, congestion, city coverage, nature preference, scenic value, and social attraction value.
 
-Instead of using only one fixed route-search rule, the bandit layer tests different route-construction strategies, learns which strategies perform well, and then sends promising candidate bundles to a smaller Gurobi route solver.
-
-Conceptually:
-
-$$
-\text{Context}
-\rightarrow
-\text{bandit strategy selection}
-\rightarrow
-\text{candidate POI bundle}
-\rightarrow
-\text{small Gurobi route repair}
-\rightarrow
-\text{realized route score}
-$$
-
-This does not replace the main Gurobi optimizer. Instead, it acts as an adaptive search layer that can help generate better candidate routes under uncertainty.
+Instead of using only one fixed route-search rule, the bandit layer tests different route-construction strategies, learns which strategies perform well, and then sends promising candidate bundles to a smaller Gurobi route solver. This does not replace the main Gurobi optimizer. Instead, it acts as an adaptive search layer that can help generate better candidate routes under uncertainty.
 
 ## Evaluation and Validation
 
@@ -169,9 +181,20 @@ The updated project includes a more complete evaluation layer. In addition to sh
 
 This makes the project easier to present as a publishable or resume-level system because it is no longer only a visualization demo; it has measurable comparisons between decision methods.
 
+## Lightweight Share Map
+
+The newest export includes a compact standalone map for sharing. It keeps the selected route, essential markers, and summary dashboard while avoiding the heavier comparison and debug layers used by the full production map.
+
+<iframe
+src="/images/lightweight_share_map.html"
+width="100%"
+height="720"
+style="border:none;">
+</iframe>
+
 ## Production-Scale Interactive Map
 
-The production extension exports a hierarchical California trip map. After saving the generated HTML file into the website `images` folder, it can be embedded as:
+The production extension also exports a larger hierarchical trip map with richer route layers and validation metadata. This map is useful for deeper inspection of the optimized route structure.
 
 <iframe
 src="/images/production_hierarchical_trip_map.html"
@@ -184,9 +207,9 @@ style="border:none;">
 - Python
 - Optimization: Integer Programming, mixed-integer optimization, hierarchical decomposition, Gurobi
 - Machine Learning: XGBoost waiting-time prediction and contextual bandit experiments
-- Data Sources: Yelp Open Dataset, Open-Meteo Weather API, OpenStreetMap, curated social-must-go landmarks
+- Data Sources: Yelp Open Dataset, Open-Meteo Weather API, OpenStreetMap, optional NPS data, curated social-must-go landmarks
 - Evaluation: greedy baseline, hierarchical Gurobi comparison, hybrid bandit + Gurobi repair benchmark, sensitivity analysis
-- Visualization: Folium / Leaflet interactive maps and production map validation
+- Visualization: Folium / Leaflet interactive maps, lightweight share maps, and production map validation
 
 ## GitHub Repository
 
