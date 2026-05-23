@@ -12,7 +12,7 @@ site_theme               : "default" # The available themes options are "default
 title                    : "Ztang Yit Xiaang (Yixin Chen/Yi-Hsin Chen 陳奕昕)"
 title_separator          : "-"
 name                     : &name "Ztang Yit Xiaang (Yixin Chen 陳奕昕)"
-description              : &description "Personal academic website of Ztang Yit Xiaang, Data Science student at the University of Minnesota."   # Update this with a general description of your site, this is the default if not overridden by a page
+description              : &description "Personal academic website of Ztang Yit Xiaang, a Data Science student at the University of Minnesota working on machine learning, optimization, scientific computing, and language technology."
 url                      : https://ztang-yit-xiaang.github.io # The base hostname & protocol for your site e.g. "https://[your GitHub username].github.io",
                                                            # or if you already have some other page hosted on Github then use "https://[your GitHub username].github.io/[Your Repo Name]"
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
@@ -38,10 +38,10 @@ author:
   googlescholar    : "https://scholar.google.com/citations?user=Ep2YrFYAAAAJ&hl=en"
   inspire-hep      : # URL
   impactstory      : # URL
-  orcid            : "https://orcid.org/yourorcidurl"
+  orcid            :
   semantic         : # URL
   ssrn             : # URL
-  pubmed           : "https://www.ncbi.nlm.nih.gov/pubmed/?term=john+snow"
+  pubmed           :
   researchgate     : # URL
   scopus           : # URL
   zotero           : # URL
@@ -57,7 +57,7 @@ author:
 
   # Social media
   artstation       : # Username
-  bluesky          : "bsky.app" # Replace this with you Bluesky username
+  bluesky          :
   facebook         : # Username
   flickr           : # Username
   foursquare       : # Username
@@ -95,7 +95,7 @@ publication_category:
 teaser                   :  # filename of teaser fallback teaser image placed in /images/ for social media previews
 breadcrumbs              : false # true, false (default)
 words_per_minute         : 160
-future                   : true
+future                   : false
 read_more                : "disabled" # if enabled, adds "Read more" links to excerpts
 talkmap_link             : false      #change to true to add link to talkmap on talks page
 comments:

@@ -10,11 +10,60 @@ redirect_from:
 
 ---
 
-I am an undergraduate student at the **University of Minnesota** pursuing a **B.S. in Data Science** with a **minor in Mathematics**. My interests lie in **machine learning, scientific computing, and data-driven modeling**, particularly in problems where mathematical structure and computation meet real-world systems.
+<div class="site-dashboard">
 
-Currently, I am involved in research on **magnetic sensor systems and pose estimation**, developing algorithms for estimating the pose of flexible permanent magnets using distributed dipole models and sensor arrays. I am also interested in **randomized numerical linear algebra, sketching methods, and efficient algorithms for large-scale data analysis**.
+<section class="dashboard-hero">
+  <p class="dashboard-eyebrow">Data science · optimization · sensing systems</p>
+  <h2>Building mathematical and data-driven systems for real-world signals.</h2>
+  <p class="dashboard-lede">
+    I am an undergraduate student at the <strong>University of Minnesota</strong> pursuing a <strong>B.S. in Data Science</strong> with a <strong>minor in Mathematics</strong>. My work sits where machine learning, scientific computing, optimization, and physical or linguistic systems meet.
+  </p>
+  <div class="chip-row">
+    <span class="dash-chip">Machine learning</span>
+    <span class="dash-chip dash-chip--ink">Scientific computing</span>
+    <span class="dash-chip dash-chip--amber">Optimization</span>
+    <span class="dash-chip dash-chip--rose">Language technology</span>
+  </div>
+</section>
 
-Alongside my academic work, I enjoy building tools that make technology more accessible. One of my ongoing projects is developing an **input method for the Wenzhounese (溫州话) dialect**, aiming to support the digital preservation of underrepresented languages.
+<section class="dashboard-grid">
+  <div class="metric-card">
+    <span class="metric-label">Current focus</span>
+    <span class="metric-value">Inverse models</span>
+    <p>Magnetic pose estimation, soft sensing, and distributed dipole models.</p>
+  </div>
+  <div class="metric-card">
+    <span class="metric-label">Theory thread</span>
+    <span class="metric-value">Sketching</span>
+    <p>Randomized matrix algorithms for scalable computation and learning.</p>
+  </div>
+  <div class="metric-card">
+    <span class="metric-label">Systems thread</span>
+    <span class="metric-value">Planning</span>
+    <p>Weather-aware optimization, route design, and decision dashboards.</p>
+  </div>
+</section>
+
+<section class="section-band">
+  <p class="section-kicker">Selected work</p>
+  <div class="selected-work-grid">
+    <article class="selected-work-card">
+      <p class="selected-work-card__meta">Sensing systems</p>
+      <h3><a href="/portfolio/magnetic-pose-estimation">Magnetic Pose Estimation</a></h3>
+      <p>Flexible magnet pose reconstruction using distributed dipole models and sensor arrays.</p>
+    </article>
+    <article class="selected-work-card">
+      <p class="selected-work-card__meta">Optimization systems</p>
+      <h3><a href="/portfolio/weather-aware-travel-itinerary-optimization">Weather-Aware Travel Itinerary Optimization</a></h3>
+      <p>Multi-day route planning with weather, hotels, nature preferences, and interactive maps.</p>
+    </article>
+    <article class="selected-work-card">
+      <p class="selected-work-card__meta">Language technology</p>
+      <h3><a href="/portfolio/wenzhounese-input-method">Wenzhounese Input Method</a></h3>
+      <p>Computational tools for underrepresented language access and digital preservation.</p>
+    </article>
+  </div>
+</section>
 
 ### Research Interests
 
@@ -28,7 +77,8 @@ Alongside my academic work, I enjoy building tools that make technology more acc
 
 * Magnetic pose estimation using distributed dipole models
 * Randomized matrix sketching methods for large-scale data
-* Wenzhounese input method and LLM development 
+* Weather-aware itinerary optimization and decision dashboards
+* Wenzhounese input method and LLM development
 
 ### Links
 
@@ -39,10 +89,12 @@ Alongside my academic work, I enjoy building tools that make technology more acc
 Feel free to reach out if you are interested in collaboration or research discussions.
 
 ### News
-- **2026** – Working on independent study in randomize matrix algorithms.
+- **2026** – Working on independent study in randomized matrix algorithms.
 - **2025** – Teaching assistant at the University of Minnesota.
 - **2025** - Welcome Week Leader at the University of Minnesota
 
 ### Visitor Map
 
 {% include visitor-map.html %}
+
+</div>

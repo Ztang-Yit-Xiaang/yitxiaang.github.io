@@ -7,6 +7,45 @@ redirect_from:
 date: 2026-04-17
 ---
 
+<div class="case-study">
+
+<section class="case-hero">
+  <p class="case-eyebrow">Flagship portfolio system · optimization dashboard</p>
+  <h2>Weather-aware travel planning with utility modeling, hotel decisions, nature preferences, and route artifacts.</h2>
+  <p class="case-lede">
+    This project combines machine learning, operations research, and interactive visualization to generate feasible multi-day itineraries under weather, congestion, hotel, budget, and traveler-preference constraints.
+  </p>
+  <div class="chip-row">
+    <span class="dash-chip">Gurobi MIP</span>
+    <span class="dash-chip dash-chip--ink">Weather-aware utility</span>
+    <span class="dash-chip dash-chip--amber">Nature interest profile</span>
+    <span class="dash-chip dash-chip--rose">Folium / Leaflet maps</span>
+  </div>
+</section>
+
+<section class="metric-grid">
+  <div class="metric-card">
+    <span class="metric-label">Planning horizon</span>
+    <span class="metric-value">Multi-day</span>
+    <p>Routes are optimized across days, hotels, attractions, and overnight movement.</p>
+  </div>
+  <div class="metric-card">
+    <span class="metric-label">Decision layer</span>
+    <span class="metric-value">MIP + bandit</span>
+    <p>Gurobi solves core routes while bandit experiments test adaptive candidate search.</p>
+  </div>
+  <div class="metric-card">
+    <span class="metric-label">Preference model</span>
+    <span class="metric-value">4-way bar</span>
+    <p>Nature, city, culture, and history weights adjust POI scoring and route mix.</p>
+  </div>
+  <div class="metric-card">
+    <span class="metric-label">Artifacts</span>
+    <span class="metric-value">Maps + audits</span>
+    <p>Outputs include lightweight maps, production maps, route tables, and validation reports.</p>
+  </div>
+</section>
+
 This project develops a **weather-aware itinerary optimization framework** for tourist trip planning under real-world constraints. The work began as a **single-day route optimizer** for urban attractions and was later extended into a **multi-day Gurobi model** with hotel selection, traveler profiles, and overnight routing decisions.
 
 Using Yelp business and review data, Open-Meteo weather signals, and geographic travel-time estimates, the system scores attractions by quality and popularity, predicts congestion-aware waiting time, and then solves for feasible routes that balance utility against travel and crowding costs.
@@ -47,42 +86,56 @@ $$
 
 This extension produces a richer itinerary system with **relaxed**, **balanced**, and **explorer** profiles, multi-day outing layers, and hotel-aware route visualization.
 
-## Key Features
+## System Capabilities
 
-- Utility modeling using **Yelp business ratings and review counts**
-- **Weather-aware congestion estimation**
-- Construction of a **travel-time matrix** using geographic coordinates
-- **Single-day route optimization** for feasible sightseeing plans
-- **Multi-day Gurobi optimization** with hotel selection and switching penalties
-- Integration of **machine learning predictions and operations research**
-- Interactive visualization of optimized tourist routes for both versions
-- Open-data enrichment for sparse-city and multi-city planning
-- Hierarchical trip planning across gateway cities, base cities, and nature regions
-- Interest-profile controls for nature, city, culture, and history preferences
-- Hybrid bandit + small Gurobi repair experiments for adaptive route search
-- Lightweight share map, production map validation, and method-comparison outputs
+<div class="system-grid">
+  <article class="system-card">
+    <h3>Utility and congestion</h3>
+    <p>Scores attractions from review, rating, weather, duration, cost, and waiting-time features.</p>
+  </article>
+  <article class="system-card">
+    <h3>Multi-day optimization</h3>
+    <p>Selects attractions, assigns days, chooses hotels, orders visits, and penalizes overnight switching.</p>
+  </article>
+  <article class="system-card">
+    <h3>Nature-aware planning</h3>
+    <p>Models gateway cities, base cities, nature regions, scenic stops, and interest-profile fit.</p>
+  </article>
+  <article class="system-card">
+    <h3>Evaluation outputs</h3>
+    <p>Exports method comparisons, route validation, budget estimates, map artifacts, and route-stop tables.</p>
+  </article>
+</div>
 
 ## Original Single-Day Interactive Map
 
 The original prototype solves a **single-day sightseeing problem** and renders the optimized route in the HTML map below.
 
-<iframe
-src="/images/tourist_routes_map.html"
-width="100%"
-height="600"
-style="border:none;">
-</iframe>
+<div class="artifact-card">
+  <div class="artifact-card__body">
+    <p class="artifact-card__meta">Prototype artifact</p>
+    <h3>Single-day attraction route</h3>
+    <p>The first version demonstrates the original utility and travel-cost formulation on a compact sightseeing route.</p>
+  </div>
+  <div class="artifact-frame">
+    <iframe src="/images/tourist_routes_map.html" title="Single-day tourist route map"></iframe>
+  </div>
+</div>
 
 ## Multi-Day Gurobi Extension
 
 I later extended the original system into a **multi-day itinerary optimizer** that supports hotel selection, overnight routing, and traveler-profile comparisons. That extension is saved as `tourist_routes_map_gurobi.html` in the website `images` folder and is embedded below.
 
-<iframe
-src="/images/tourist_routes_map_gurobi.html"
-width="100%"
-height="720"
-style="border:none;">
-</iframe>
+<div class="artifact-card">
+  <div class="artifact-card__body">
+    <p class="artifact-card__meta">Optimization artifact</p>
+    <h3>Multi-day Gurobi itinerary map</h3>
+    <p>This version shows the hotel-aware route structure and traveler-profile behavior across multiple outings.</p>
+  </div>
+  <div class="artifact-frame artifact-frame--large">
+    <iframe src="/images/tourist_routes_map_gurobi.html" title="Multi-day Gurobi itinerary map"></iframe>
+  </div>
+</div>
 
 ## Current Research and Production Pipeline
 
@@ -111,19 +164,14 @@ The newest extension moves beyond a single-city itinerary and treats travel plan
 
 At a high level:
 
-$$
-\text{Gateway cities}
-\rightarrow
-\text{base-city day allocation}
-\rightarrow
-\text{nature-region selection}
-\rightarrow
-\text{daily POI bundles}
-\rightarrow
-\text{local route optimization}
-\rightarrow
-\text{interactive map}
-$$
+<div class="case-flow" aria-label="Nature-aware planning pipeline">
+  <span>Gateway cities</span>
+  <span>Base-city allocation</span>
+  <span>Nature regions</span>
+  <span>Daily POI bundles</span>
+  <span>Local route optimization</span>
+  <span>Interactive map</span>
+</div>
 
 The project now separates **pace** from **interest**. The `traveler_profile` still controls how aggressively the system plans the trip through relaxed, balanced, and explorer profiles. A separate `interest_profile` controls the preference mix across nature, city, culture, and history. This makes it possible to model a relaxed nature-heavy traveler, an explorer with city-heavy preferences, or a balanced traveler who wants a mix of parks, cultural landmarks, and urban attractions.
 
@@ -181,27 +229,35 @@ The updated project includes a more complete evaluation layer. In addition to sh
 
 This makes the project easier to present as a publishable or resume-level system because it is no longer only a visualization demo; it has measurable comparisons between decision methods.
 
-## Lightweight Share Map
+## Map Artifacts
 
 The newest export includes a compact standalone map for sharing. It keeps the selected route, essential markers, and summary dashboard while avoiding the heavier comparison and debug layers used by the full production map.
 
-<iframe
-src="/images/lightweight_share_map.html"
-width="100%"
-height="720"
-style="border:none;">
-</iframe>
-
-## Production-Scale Interactive Map
+<div class="artifact-grid">
+  <article class="artifact-card">
+    <div class="artifact-card__body">
+      <p class="artifact-card__meta">Preferred share view</p>
+      <h3>Lightweight route map</h3>
+      <p>Standalone selected-route view with essential markers and a compact dashboard.</p>
+    </div>
+    <div class="artifact-frame artifact-frame--large">
+      <iframe src="/images/lightweight_share_map.html" title="Lightweight weather-aware route map"></iframe>
+    </div>
+  </article>
+</div>
 
 The production extension also exports a larger hierarchical trip map with richer route layers and validation metadata. This map is useful for deeper inspection of the optimized route structure.
 
-<iframe
-src="/images/production_hierarchical_trip_map.html"
-width="100%"
-height="760"
-style="border:none;">
-</iframe>
+<div class="artifact-card">
+  <div class="artifact-card__body">
+    <p class="artifact-card__meta">Deep inspection view</p>
+    <h3>Production-scale interactive map</h3>
+    <p>This larger artifact exposes richer route layers and validation metadata for detailed review.</p>
+  </div>
+  <div class="artifact-frame artifact-frame--large">
+    <iframe src="/images/production_hierarchical_trip_map.html" title="Production hierarchical trip map"></iframe>
+  </div>
+</div>
 
 ## Technologies Used
 - Python
@@ -214,3 +270,5 @@ style="border:none;">
 ## GitHub Repository
 
 <i class="fab fa-github"></i> [View on GitHub](https://github.com/Ztang-Yit-Xiaang/weather-aware-travel-itinerary-optimization)
+
+</div>

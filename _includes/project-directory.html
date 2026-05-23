@@ -10,6 +10,34 @@
       {% if post.date %}
         <p class="project-accordion__meta">{{ post.date | date: "%B %d, %Y" }}</p>
       {% endif %}
+      <div class="project-chip-row" aria-label="Project themes">
+        {% assign normalized_title = post.title | downcase %}
+        {% if normalized_title contains "travel" or normalized_title contains "itinerary" %}
+          <span class="project-chip">Optimization</span>
+          <span class="project-chip">Decision dashboard</span>
+          <span class="project-chip">Interactive maps</span>
+        {% elsif normalized_title contains "magnetic" %}
+          <span class="project-chip">Sensing</span>
+          <span class="project-chip">Inverse modeling</span>
+          <span class="project-chip">Robotics</span>
+        {% elsif normalized_title contains "sketch" or normalized_title contains "hutch" %}
+          <span class="project-chip">Randomized algorithms</span>
+          <span class="project-chip">Linear algebra</span>
+          <span class="project-chip">Scalability</span>
+        {% elsif normalized_title contains "wenzhounese" %}
+          <span class="project-chip">Language technology</span>
+          <span class="project-chip">Input method</span>
+          <span class="project-chip">Digital preservation</span>
+        {% elsif normalized_title contains "pde" %}
+          <span class="project-chip">Symbolic reasoning</span>
+          <span class="project-chip">NLP</span>
+          <span class="project-chip">Benchmarking</span>
+        {% elsif normalized_title contains "facial" or normalized_title contains "attention" %}
+          <span class="project-chip">Computer vision</span>
+          <span class="project-chip">Interpretability</span>
+          <span class="project-chip">Transfer learning</span>
+        {% endif %}
+      </div>
       {% if preview != "" %}
         <p class="project-accordion__preview">{{ preview }}</p>
       {% endif %}

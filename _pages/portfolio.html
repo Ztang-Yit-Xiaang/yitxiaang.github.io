@@ -7,17 +7,39 @@ author_profile: true
 
 {% include base_path %}
 
-<div class="portfolio-intro">
-<p>
-This portfolio highlights selected research projects, software systems, and technical work that complement my academic research.  
-The projects below focus on <strong>scientific computing, optimization, sensing systems, algorithm design, and language technology</strong>, 
-with an emphasis on building practical tools, data-driven decision systems, and experimental software.
+<div class="portfolio-dashboard">
+
+<section class="portfolio-intro">
+<p class="dashboard-eyebrow">Selected systems and research prototypes</p>
+<h2>Portfolio</h2>
+<p class="dashboard-lede">
+This portfolio highlights research projects, software systems, and technical work across <strong>scientific computing</strong>, <strong>optimization</strong>, <strong>sensing systems</strong>, <strong>algorithm design</strong>, and <strong>language technology</strong>.
 </p>
 <p class="directory-note">
-Expand any project to read it inline. Longer entries stay inside a scrollable panel so the page remains easy to browse.
+Expand any project to read it inline. Longer entries stay inside a scrollable panel, and each full page opens as a more complete case study.
 </p>
-</div>
+</section>
+
+<section class="portfolio-focus-grid">
+  <article class="metric-card">
+    <span class="metric-label">Flagship system</span>
+    <span class="metric-value">Itinerary optimization</span>
+    <p>Weather-aware, multi-day routing with hotels, nature preferences, and interactive map artifacts.</p>
+  </article>
+  <article class="metric-card">
+    <span class="metric-label">Research spine</span>
+    <span class="metric-value">Math + ML</span>
+    <p>Randomized linear algebra, symbolic reasoning, attention analysis, and inverse sensing models.</p>
+  </article>
+  <article class="metric-card">
+    <span class="metric-label">Build style</span>
+    <span class="metric-value">Readable systems</span>
+    <p>Projects are presented with motivation, model design, evaluation, and usable artifacts.</p>
+  </article>
+</section>
 
 <hr>
 
 {% include project-directory.html %}
+
+</div>
