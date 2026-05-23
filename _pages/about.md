@@ -10,91 +10,85 @@ redirect_from:
 
 ---
 
-<div class="site-dashboard">
+<div class="profile-dashboard">
 
-<section class="dashboard-hero">
-  <p class="dashboard-eyebrow">Data science · optimization · sensing systems</p>
-  <h2>Building mathematical and data-driven systems for real-world signals.</h2>
-  <p class="dashboard-lede">
-    I am an undergraduate student at the <strong>University of Minnesota</strong> pursuing a <strong>B.S. in Data Science</strong> with a <strong>minor in Mathematics</strong>. My work sits where machine learning, scientific computing, optimization, and physical or linguistic systems meet.
-  </p>
-  <div class="chip-row">
-    <span class="dash-chip">Machine learning</span>
-    <span class="dash-chip dash-chip--ink">Scientific computing</span>
-    <span class="dash-chip dash-chip--amber">Optimization</span>
-    <span class="dash-chip dash-chip--rose">Language technology</span>
-  </div>
-</section>
+  <section class="profile-hero">
+    <p class="ui-kicker">Data Science · Optimization · Scientific Computing</p>
+    <h2>Ztang Yit Xiaang<br><span>Yixin Chen 陳奕昕</span></h2>
+    <p class="profile-lede">
+      I build mathematical and data-driven systems for sensing, optimization,
+      scientific machine learning, and language technology.
+    </p>
 
-<section class="dashboard-grid">
-  <div class="metric-card">
-    <span class="metric-label">Current focus</span>
-    <span class="metric-value">Inverse models</span>
-    <p>Magnetic pose estimation, soft sensing, and distributed dipole models.</p>
-  </div>
-  <div class="metric-card">
-    <span class="metric-label">Theory thread</span>
-    <span class="metric-value">Sketching</span>
-    <p>Randomized matrix algorithms for scalable computation and learning.</p>
-  </div>
-  <div class="metric-card">
-    <span class="metric-label">Systems thread</span>
-    <span class="metric-value">Planning</span>
-    <p>Weather-aware optimization, route design, and decision dashboards.</p>
-  </div>
-</section>
+    <div class="profile-actions">
+      <a class="ui-button" href="/portfolio/">View Portfolio</a>
+      <a class="ui-button ui-button--secondary" href="/files/cv.pdf">CV</a>
+      <a class="ui-button ui-button--secondary" href="https://github.com/Ztang-Yit-Xiaang">GitHub</a>
+    </div>
+  </section>
 
-<section class="section-band">
-  <p class="section-kicker">Selected work</p>
-  <div class="selected-work-grid">
-    <article class="selected-work-card">
-      <p class="selected-work-card__meta">Sensing systems</p>
-      <h3><a href="/portfolio/magnetic-pose-estimation">Magnetic Pose Estimation</a></h3>
-      <p>Flexible magnet pose reconstruction using distributed dipole models and sensor arrays.</p>
+  <section class="ui-card-grid">
+    <article class="ui-card">
+      <p class="ui-card__label">Current Focus</p>
+      <h3>Magnetic Pose Estimation</h3>
+      <p>Inverse modeling for flexible magnets using sensor arrays and distributed dipole models.</p>
     </article>
-    <article class="selected-work-card">
-      <p class="selected-work-card__meta">Optimization systems</p>
-      <h3><a href="/portfolio/weather-aware-travel-itinerary-optimization">Weather-Aware Travel Itinerary Optimization</a></h3>
-      <p>Multi-day route planning with weather, hotels, nature preferences, and interactive maps.</p>
+
+    <article class="ui-card">
+      <p class="ui-card__label">Research Thread</p>
+      <h3>Randomized Algorithms</h3>
+      <p>Sketching, sampling, trace estimation, and scalable linear algebra for large datasets.</p>
     </article>
-    <article class="selected-work-card">
-      <p class="selected-work-card__meta">Language technology</p>
-      <h3><a href="/portfolio/wenzhounese-input-method">Wenzhounese Input Method</a></h3>
-      <p>Computational tools for underrepresented language access and digital preservation.</p>
+
+    <article class="ui-card">
+      <p class="ui-card__label">System Building</p>
+      <h3>Itinerary Optimization</h3>
+      <p>Weather-aware route planning with hotels, budgets, nature preferences, and map artifacts.</p>
     </article>
-  </div>
-</section>
+  </section>
 
-### Research Interests
+  <section class="ui-section">
+    <div class="ui-section__header">
+      <p class="ui-kicker">Selected Work</p>
+      <h2>Projects with usable outputs</h2>
+    </div>
 
-* Machine Learning
-* Scientific Computing
-* Randomized Numerical Linear Algebra
-* Data Science and Statistical Modeling
-* Sensor Systems and Computational Imaging
+    <div class="project-preview-grid">
+      <article class="project-preview">
+        <p class="ui-card__label">Optimization System</p>
+        <h3><a href="/portfolio/weather-aware-travel-itinerary-optimization">Weather-Aware Travel Itinerary Optimization</a></h3>
+        <p>Multi-day route planning with Gurobi, weather signals, hotel decisions, and interactive maps.</p>
+      </article>
 
-### Current Work
+      <article class="project-preview">
+        <p class="ui-card__label">Sensing System</p>
+        <h3><a href="/portfolio/magnetic-pose-estimation">Magnetic Pose Estimation</a></h3>
+        <p>Flexible magnet tracking from magnetic field measurements and nonlinear inverse models.</p>
+      </article>
 
-* Magnetic pose estimation using distributed dipole models
-* Randomized matrix sketching methods for large-scale data
-* Weather-aware itinerary optimization and decision dashboards
-* Wenzhounese input method and LLM development
+      <article class="project-preview">
+        <p class="ui-card__label">Language Technology</p>
+        <h3><a href="/portfolio/wenzhounese-input-method">Wenzhounese Input Method</a></h3>
+        <p>Input tools and language technology for underrepresented Chinese language varieties.</p>
+      </article>
+    </div>
+  </section>
 
-### Links
+  <section class="ui-section ui-section--compact">
+    <div class="timeline-list">
+      <div><strong>2026</strong><span>Independent study in randomized matrix algorithms.</span></div>
+      <div><strong>2025</strong><span>Teaching assistant at the University of Minnesota.</span></div>
+      <div><strong>2025</strong><span>Research intern on tactile intelligence and magnetic sensing.</span></div>
+    </div>
+  </section>
 
-*  **CV:** [/files/cv.pdf](/files/cv.pdf)
-*  **GitHub:** https://github.com/Ztang-Yit-Xiaang
-*  **Email:** [CHEN9176AT.UMN.EDU](mailto:chen9176@umn.edu)
-
-Feel free to reach out if you are interested in collaboration or research discussions.
-
-### News
-- **2026** – Working on independent study in randomized matrix algorithms.
-- **2025** – Teaching assistant at the University of Minnesota.
-- **2025** - Welcome Week Leader at the University of Minnesota
-
-### Visitor Map
+  <section class="ui-section ui-section--compact">
+    <div class="ui-section__header">
+      <p class="ui-kicker">Visitor Map</p>
+    </div>
 
 {% include visitor-map.html %}
+
+  </section>
 
 </div>

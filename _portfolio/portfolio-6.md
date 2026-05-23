@@ -7,7 +7,7 @@ redirect_from:
 date: 2026-04-17
 ---
 
-<div class="case-study">
+<div class="case-study" markdown="1">
 
 <section class="case-hero">
   <p class="case-eyebrow">Flagship portfolio system · optimization dashboard</p>
