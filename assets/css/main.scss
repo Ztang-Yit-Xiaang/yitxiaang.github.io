@@ -270,6 +270,8 @@
   --ruian-river-line: rgba(47, 143, 138, 0.13);
   --ruian-river-faint: rgba(15, 118, 110, 0.07);
   --ruian-seal-faint: rgba(182, 66, 44, 0.09);
+  --ruian-landmark-ink: rgba(36, 48, 68, 0.09);
+  --ruian-mountain: rgba(47, 143, 138, 0.11);
   --dash-shadow: 0 16px 36px rgba(24, 33, 47, 0.08);
 }
 
@@ -282,6 +284,8 @@ body {
   background-image:
     radial-gradient(ellipse at 10% 12%, rgba(237, 245, 239, 0.95) 0, rgba(237, 245, 239, 0.5) 28%, transparent 58%),
     radial-gradient(ellipse at 92% 18%, rgba(255, 246, 235, 0.75) 0, transparent 44%),
+    linear-gradient(14deg, transparent 0 74%, var(--ruian-mountain) 74.4% 75.4%, transparent 75.8%),
+    linear-gradient(166deg, transparent 0 70%, rgba(182, 66, 44, 0.06) 70.35% 71.1%, transparent 71.45%),
     linear-gradient(115deg, transparent 0 13%, var(--ruian-river-faint) 13.2% 13.7%, transparent 13.9% 31%, var(--ruian-river-line) 31.2% 31.55%, transparent 31.8%),
     repeating-radial-gradient(ellipse at 84% 22%, transparent 0 2.2rem, rgba(47, 143, 138, 0.055) 2.28rem 2.34rem, transparent 2.42rem 4.8rem),
     repeating-linear-gradient(168deg, transparent 0 2.55rem, rgba(47, 143, 138, 0.055) 2.6rem 2.66rem, transparent 2.72rem 5.3rem);
@@ -291,19 +295,59 @@ body {
 }
 
 body::before {
-  color: var(--dash-cinnabar);
-  content: "瑞安  飛雲江  甌江  溫州話";
+  color: var(--ruian-landmark-ink);
+  content: "瑞安隆山塔  集雲山  大羅山  雁蕩山  天光  皇天  罷講  燈盞糕  魚丸  麥餅";
   font-family: $sans-serif;
-  font-size: clamp(0.78rem, 1.1vw, 0.95rem);
+  font-size: clamp(0.78rem, 1vw, 0.92rem);
   font-weight: 800;
   letter-spacing: 0.16em;
-  opacity: 0.13;
+  line-height: 1.8;
+  max-height: 72vh;
+  opacity: 1;
   pointer-events: none;
   position: fixed;
   right: clamp(0.8rem, 3vw, 2.4rem);
   text-orientation: mixed;
   top: 7.2rem;
   writing-mode: vertical-rl;
+  z-index: 0;
+}
+
+body::after {
+  background-image:
+    linear-gradient(rgba(36, 48, 68, 0.1), rgba(36, 48, 68, 0.1)),
+    linear-gradient(rgba(36, 48, 68, 0.1), rgba(36, 48, 68, 0.1)),
+    linear-gradient(158deg, transparent 0 42%, rgba(36, 48, 68, 0.1) 42.5% 56%, transparent 56.5%),
+    linear-gradient(202deg, transparent 0 42%, rgba(36, 48, 68, 0.1) 42.5% 56%, transparent 56.5%),
+    linear-gradient(rgba(36, 48, 68, 0.08), rgba(36, 48, 68, 0.08)),
+    linear-gradient(rgba(36, 48, 68, 0.08), rgba(36, 48, 68, 0.08)),
+    linear-gradient(145deg, transparent 0 48%, rgba(47, 143, 138, 0.1) 48.3% 49.2%, transparent 49.5%),
+    linear-gradient(28deg, transparent 0 58%, rgba(47, 143, 138, 0.08) 58.2% 59%, transparent 59.25%);
+  background-position:
+    left 6vw bottom 7.1rem,
+    left calc(6vw + 1.08rem) bottom 7.1rem,
+    left 5.3vw bottom 10.2rem,
+    left 6.42vw bottom 10.2rem,
+    left 5.7vw bottom 8.9rem,
+    left 5.35vw bottom 12rem,
+    left bottom,
+    left bottom;
+  background-repeat: no-repeat;
+  background-size:
+    0.34rem 5.8rem,
+    0.34rem 5.8rem,
+    2.2rem 0.72rem,
+    2.2rem 0.72rem,
+    2rem 0.28rem,
+    2.7rem 0.24rem,
+    38vw 13rem,
+    62vw 15rem;
+  content: "";
+  inset: auto 0 0 0;
+  min-height: 18rem;
+  opacity: 0.95;
+  pointer-events: none;
+  position: fixed;
   z-index: 0;
 }
 
@@ -320,11 +364,12 @@ html[data-theme="dark"] {
   --ruian-river-line: rgba(78, 166, 158, 0.12);
   --ruian-river-faint: rgba(78, 166, 158, 0.06);
   --ruian-seal-faint: rgba(205, 108, 82, 0.08);
+  --ruian-landmark-ink: rgba(235, 241, 238, 0.07);
+  --ruian-mountain: rgba(78, 166, 158, 0.09);
 }
 
 html[data-theme="dark"] body::before {
-  color: #cd6c52;
-  opacity: 0.1;
+  color: rgba(235, 241, 238, 0.07);
 }
 
 .page__content iframe {
@@ -609,6 +654,7 @@ html[data-theme="dark"] body::before {
   background:
     linear-gradient(135deg, rgba(15, 118, 110, 0.11), rgba(255, 255, 255, 0) 36%),
     radial-gradient(ellipse at 94% 20%, var(--ruian-seal-faint) 0, transparent 26%),
+    linear-gradient(12deg, transparent 0 68%, rgba(47, 143, 138, 0.11) 68.4% 69.2%, transparent 69.6%),
     repeating-linear-gradient(165deg, rgba(47, 143, 138, 0.1) 0 1px, transparent 1px 18px),
     var(--dash-surface);
   border: 1px solid var(--dash-border);
@@ -828,6 +874,29 @@ html[data-theme="dark"] body::before {
 
   body::before {
     display: none;
+  }
+
+  body::after {
+    background-position:
+      left 1.2rem bottom 4.8rem,
+      left 2.28rem bottom 4.8rem,
+      left 0.5rem bottom 7.8rem,
+      left 1.62rem bottom 7.8rem,
+      left 0.9rem bottom 6.5rem,
+      left 0.55rem bottom 9.5rem,
+      left bottom,
+      left bottom;
+    background-size:
+      0.3rem 4.4rem,
+      0.3rem 4.4rem,
+      1.9rem 0.62rem,
+      1.9rem 0.62rem,
+      1.7rem 0.24rem,
+      2.25rem 0.22rem,
+      70vw 8rem,
+      100vw 9rem;
+    min-height: 11rem;
+    opacity: 0.72;
   }
 
   .timeline-list div {
