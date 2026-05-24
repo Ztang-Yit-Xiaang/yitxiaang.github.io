@@ -210,11 +210,28 @@
   }
 
   .profile-hero {
-    background: #ffffff;
+    background:
+      linear-gradient(135deg, rgba(15, 118, 110, 0.08), rgba(255, 255, 255, 0) 36%),
+      repeating-linear-gradient(165deg, rgba(47, 143, 138, 0.08) 0 1px, transparent 1px 18px),
+      #ffffff;
     border: 1px solid #dde3dc;
     box-shadow: 0 16px 36px rgba(24, 33, 47, 0.08);
     margin-bottom: 1.2rem;
     padding: clamp(1.15rem, 2.4vw, 1.75rem);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .profile-hero::after {
+    background: #b6422c;
+    border-radius: 2px;
+    content: "";
+    height: 3.1rem;
+    opacity: 0.9;
+    position: absolute;
+    right: 1.25rem;
+    top: 1.25rem;
+    width: 0.42rem;
   }
 
   .ui-kicker {
@@ -230,6 +247,7 @@
     font-size: clamp(1.9rem, 4vw, 3rem);
     line-height: 1.02;
     margin: 0 0 0.8rem;
+    padding-right: 1rem;
   }
 
   .profile-hero h2 span {
@@ -242,8 +260,26 @@
     color: #637083;
     font-size: clamp(1.05rem, 1.8vw, 1.22rem);
     line-height: 1.65;
-    margin: 0 0 1rem;
+    margin: 0 0 0.65rem;
     max-width: 48rem;
+  }
+
+  .profile-culture-mark {
+    color: #b6422c;
+    font-size: 0.88rem;
+    font-weight: 800;
+    letter-spacing: 0;
+    margin: 0 0 0.35rem;
+  }
+
+  .profile-cultural-note {
+    border-left: 3px solid #2f8f8a;
+    color: #637083;
+    font-size: 0.98rem;
+    line-height: 1.65;
+    margin: 0 0 1rem;
+    max-width: 46rem;
+    padding-left: 0.85rem;
   }
 
   .profile-actions {
@@ -330,6 +366,59 @@
     text-decoration: underline;
   }
 
+  .wenzhou-culture-band {
+    background:
+      linear-gradient(180deg, rgba(237, 247, 244, 0.78), rgba(255, 250, 245, 0.92)),
+      #f7f8f4;
+    border-color: #d6e6df;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .wenzhou-culture-band::before {
+    background: repeating-linear-gradient(90deg, rgba(15, 118, 110, 0.16) 0 3.5rem, transparent 3.5rem 4.25rem);
+    content: "";
+    height: 0.22rem;
+    left: 0;
+    opacity: 0.55;
+    position: absolute;
+    right: 0;
+    top: 0;
+  }
+
+  .wenzhou-culture-grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  }
+
+  .wenzhou-culture-card {
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid #d8e5de;
+    border-radius: 8px;
+    box-shadow: 0 10px 24px rgba(24, 33, 47, 0.05);
+    padding: 1rem;
+  }
+
+  .wenzhou-culture-card__glyph {
+    color: #b6422c;
+    font-size: 1.25rem;
+    font-weight: 800;
+    line-height: 1.2;
+    margin: 0 0 0.6rem;
+  }
+
+  .wenzhou-culture-card h3 {
+    font-size: 1.05rem;
+    margin: 0 0 0.45rem;
+  }
+
+  .wenzhou-culture-card p:last-child {
+    color: #637083;
+    line-height: 1.6;
+    margin-bottom: 0;
+  }
+
   .ui-section {
     background: #f7f8f4;
     border: 1px solid #e8ece6;
@@ -387,6 +476,12 @@
 
     .project-scroll iframe {
       min-height: 420px;
+    }
+
+    .profile-hero::after {
+      height: 2.4rem;
+      right: 1rem;
+      top: 1rem;
     }
 
     .timeline-list div {

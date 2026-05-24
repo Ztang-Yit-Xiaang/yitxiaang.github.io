@@ -14,10 +14,15 @@ redirect_from:
 
   <section class="profile-hero">
     <p class="ui-kicker">Data Science · Optimization · Scientific Computing</p>
+    <p class="profile-culture-mark">甌越 · 溫州話 · Language Technology</p>
     <h2>Ztang Yit Xiaang<br><span>Yixin Chen 陳奕昕</span></h2>
     <p class="profile-lede">
       I build mathematical and data-driven systems for sensing, optimization,
       scientific machine learning, and language technology.
+    </p>
+    <p class="profile-cultural-note">
+      My Wenzhounese roots shape a parallel interest in language preservation:
+      making regional Chinese voices such as 溫州話 easier to write, study, and keep alive online.
     </p>
 
     <div class="profile-actions">
@@ -47,6 +52,33 @@ redirect_from:
     </article>
   </section>
 
+  <section class="ui-section wenzhou-culture-band">
+    <div class="ui-section__header">
+      <p class="ui-kicker">Wenzhounese Culture</p>
+      <h2>甌越 roots, computational tools</h2>
+    </div>
+
+    <div class="wenzhou-culture-grid">
+      <article class="wenzhou-culture-card">
+        <p class="wenzhou-culture-card__glyph">溫州話</p>
+        <h3>Regional Language</h3>
+        <p>Digital writing tools for Wenzhounese connect local speech with modern language technology.</p>
+      </article>
+
+      <article class="wenzhou-culture-card">
+        <p class="wenzhou-culture-card__glyph">甌越</p>
+        <h3>Ou Heritage</h3>
+        <p>A cultural thread from southern Zhejiang that keeps identity, place, and scholarship in conversation.</p>
+      </article>
+
+      <article class="wenzhou-culture-card">
+        <p class="wenzhou-culture-card__glyph">甌江 · 楠溪江</p>
+        <h3>Rivers and Landscape</h3>
+        <p>River valleys, islands, and coastal routes offer a quiet visual anchor for Wenzhou memory.</p>
+      </article>
+    </div>
+  </section>
+
   <section class="ui-section">
     <div class="ui-section__header">
       <p class="ui-kicker">Selected Work</p>
@@ -69,7 +101,7 @@ redirect_from:
       <article class="project-preview">
         <p class="ui-card__label">Language Technology</p>
         <h3><a href="/portfolio/wenzhounese-input-method">Wenzhounese Input Method</a></h3>
-        <p>Input tools and language technology for underrepresented Chinese language varieties.</p>
+        <p>Rime-based input tools for 溫州話, connecting Wenzhounese cultural preservation with usable language technology.</p>
       </article>
     </div>
   </section>

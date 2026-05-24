@@ -263,6 +263,8 @@
   --dash-ink: #243044;
   --dash-amber: #b7791f;
   --dash-rose: #b4234c;
+  --dash-cinnabar: #b6422c;
+  --dash-river: #2f8f8a;
   --dash-shadow: 0 16px 36px rgba(24, 33, 47, 0.08);
 }
 
@@ -545,12 +547,29 @@
 }
 
 .profile-hero {
-  background: var(--dash-surface);
+  background:
+    linear-gradient(135deg, rgba(15, 118, 110, 0.08), rgba(255, 255, 255, 0) 36%),
+    repeating-linear-gradient(165deg, rgba(47, 143, 138, 0.08) 0 1px, transparent 1px 18px),
+    var(--dash-surface);
   border: 1px solid var(--dash-border);
   border-radius: 8px;
   box-shadow: var(--dash-shadow);
   margin-bottom: 1.2rem;
   padding: clamp(1.15rem, 2.4vw, 1.75rem);
+  position: relative;
+  overflow: hidden;
+}
+
+.profile-hero::after {
+  background: var(--dash-cinnabar);
+  border-radius: 2px;
+  content: "";
+  height: 3.1rem;
+  opacity: 0.9;
+  position: absolute;
+  right: 1.25rem;
+  top: 1.25rem;
+  width: 0.42rem;
 }
 
 .ui-kicker {
@@ -567,6 +586,7 @@
   font-size: clamp(1.9rem, 4vw, 3rem);
   line-height: 1.02;
   margin: 0 0 0.8rem;
+  padding-right: 1rem;
 }
 
 .profile-hero h2 span {
@@ -579,8 +599,27 @@
   color: var(--dash-muted);
   font-size: clamp(1.05rem, 1.8vw, 1.22rem);
   line-height: 1.65;
-  margin: 0 0 1rem;
+  margin: 0 0 0.65rem;
   max-width: 48rem;
+}
+
+.profile-culture-mark {
+  color: var(--dash-cinnabar);
+  font-family: $sans-serif;
+  font-size: 0.88rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  margin: 0 0 0.35rem;
+}
+
+.profile-cultural-note {
+  border-left: 3px solid var(--dash-river);
+  color: var(--dash-muted);
+  font-size: 0.98rem;
+  line-height: 1.65;
+  margin: 0 0 1rem;
+  max-width: 46rem;
+  padding-left: 0.85rem;
 }
 
 .profile-actions {
@@ -670,6 +709,60 @@
   text-decoration: underline;
 }
 
+.wenzhou-culture-band {
+  background:
+    linear-gradient(180deg, rgba(237, 247, 244, 0.78), rgba(255, 250, 245, 0.92)),
+    var(--dash-surface-muted);
+  border-color: #d6e6df;
+  position: relative;
+  overflow: hidden;
+}
+
+.wenzhou-culture-band::before {
+  background: repeating-linear-gradient(90deg, rgba(15, 118, 110, 0.16) 0 3.5rem, transparent 3.5rem 4.25rem);
+  content: "";
+  height: 0.22rem;
+  left: 0;
+  opacity: 0.55;
+  position: absolute;
+  right: 0;
+  top: 0;
+}
+
+.wenzhou-culture-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+}
+
+.wenzhou-culture-card {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid #d8e5de;
+  border-radius: 8px;
+  box-shadow: 0 10px 24px rgba(24, 33, 47, 0.05);
+  padding: 1rem;
+}
+
+.wenzhou-culture-card__glyph {
+  color: var(--dash-cinnabar);
+  font-family: $sans-serif;
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.2;
+  margin: 0 0 0.6rem;
+}
+
+.wenzhou-culture-card h3 {
+  font-size: 1.05rem;
+  margin: 0 0 0.45rem;
+}
+
+.wenzhou-culture-card p:last-child {
+  color: var(--dash-muted);
+  line-height: 1.6;
+  margin-bottom: 0;
+}
+
 .ui-section {
   background: var(--dash-surface-muted);
   border: 1px solid var(--dash-rule);
@@ -725,6 +818,12 @@
   .artifact-frame iframe,
   .artifact-frame--large iframe {
     min-height: 430px;
+  }
+
+  .profile-hero::after {
+    height: 2.4rem;
+    right: 1rem;
+    top: 1rem;
   }
 
   .timeline-list div {
