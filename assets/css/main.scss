@@ -270,7 +270,6 @@
   --ruian-river-line: rgba(47, 143, 138, 0.13);
   --ruian-river-faint: rgba(15, 118, 110, 0.07);
   --ruian-seal-faint: rgba(182, 66, 44, 0.09);
-  --ruian-bg-art: url("/images/themes/ruian-wenzhou-background.png");
   --dash-shadow: 0 16px 36px rgba(24, 33, 47, 0.08);
 }
 
@@ -283,7 +282,7 @@ body {
   background-image:
     linear-gradient(180deg, rgba(251, 250, 245, 0.3), rgba(251, 250, 245, 0.68) 58%, rgba(251, 250, 245, 0.92)),
     radial-gradient(ellipse at 50% 12%, rgba(255, 255, 255, 0.84), rgba(255, 255, 255, 0.24) 42%, transparent 68%),
-    var(--ruian-bg-art);
+    url("/images/themes/ruian-wenzhou-background.png");
   background-attachment: fixed;
   background-position: center top;
   background-repeat: no-repeat;
@@ -320,7 +319,7 @@ html[data-theme="dark"] {
 html[data-theme="dark"] body {
   background-image:
     linear-gradient(180deg, rgba(37, 42, 38, 0.76), rgba(37, 42, 38, 0.88)),
-    var(--ruian-bg-art);
+    url("/images/themes/ruian-wenzhou-background.png");
 }
 
 html[data-theme="dark"] body::before {
