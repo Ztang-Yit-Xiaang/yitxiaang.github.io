@@ -15,6 +15,65 @@
 <meta name="theme-color" content="#ffffff"/>
 
 <style>
+  html {
+    background: #fbfaf5;
+  }
+
+  body {
+    background-color: #fbfaf5;
+    background-image:
+      radial-gradient(ellipse at 10% 12%, rgba(237, 245, 239, 0.95) 0, rgba(237, 245, 239, 0.5) 28%, transparent 58%),
+      radial-gradient(ellipse at 92% 18%, rgba(255, 246, 235, 0.75) 0, transparent 44%),
+      linear-gradient(115deg, transparent 0 13%, rgba(15, 118, 110, 0.07) 13.2% 13.7%, transparent 13.9% 31%, rgba(47, 143, 138, 0.13) 31.2% 31.55%, transparent 31.8%),
+      repeating-radial-gradient(ellipse at 84% 22%, transparent 0 2.2rem, rgba(47, 143, 138, 0.055) 2.28rem 2.34rem, transparent 2.42rem 4.8rem),
+      repeating-linear-gradient(168deg, transparent 0 2.55rem, rgba(47, 143, 138, 0.055) 2.6rem 2.66rem, transparent 2.72rem 5.3rem);
+    background-attachment: fixed;
+    background-size: auto;
+    position: relative;
+  }
+
+  body::before {
+    color: #b6422c;
+    content: "瑞安  飛雲江  甌江  溫州話";
+    font-size: clamp(0.78rem, 1.1vw, 0.95rem);
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    opacity: 0.13;
+    pointer-events: none;
+    position: fixed;
+    right: clamp(0.8rem, 3vw, 2.4rem);
+    text-orientation: mixed;
+    top: 7.2rem;
+    writing-mode: vertical-rl;
+    z-index: 0;
+  }
+
+  .masthead,
+  #main,
+  .page__footer {
+    position: relative;
+    z-index: 1;
+  }
+
+  html[data-theme="dark"] {
+    background: #252a26;
+  }
+
+  html[data-theme="dark"] body {
+    background-color: #252a26;
+    background-image:
+      radial-gradient(ellipse at 10% 12%, rgba(32, 56, 48, 0.78) 0, rgba(32, 56, 48, 0.38) 28%, transparent 58%),
+      radial-gradient(ellipse at 92% 18%, rgba(63, 47, 38, 0.55) 0, transparent 44%),
+      linear-gradient(115deg, transparent 0 13%, rgba(78, 166, 158, 0.06) 13.2% 13.7%, transparent 13.9% 31%, rgba(78, 166, 158, 0.12) 31.2% 31.55%, transparent 31.8%),
+      repeating-radial-gradient(ellipse at 84% 22%, transparent 0 2.2rem, rgba(78, 166, 158, 0.052) 2.28rem 2.34rem, transparent 2.42rem 4.8rem),
+      repeating-linear-gradient(168deg, transparent 0 2.55rem, rgba(78, 166, 158, 0.052) 2.6rem 2.66rem, transparent 2.72rem 5.3rem);
+  }
+
+  html[data-theme="dark"] body::before {
+    color: #cd6c52;
+    opacity: 0.1;
+  }
+
   .directory-intro,
   .blog-intro {
     margin-bottom: 1.5rem;
@@ -211,8 +270,9 @@
 
   .profile-hero {
     background:
-      linear-gradient(135deg, rgba(15, 118, 110, 0.08), rgba(255, 255, 255, 0) 36%),
-      repeating-linear-gradient(165deg, rgba(47, 143, 138, 0.08) 0 1px, transparent 1px 18px),
+      linear-gradient(135deg, rgba(15, 118, 110, 0.11), rgba(255, 255, 255, 0) 36%),
+      radial-gradient(ellipse at 94% 20%, rgba(182, 66, 44, 0.09) 0, transparent 26%),
+      repeating-linear-gradient(165deg, rgba(47, 143, 138, 0.1) 0 1px, transparent 1px 18px),
       #ffffff;
     border: 1px solid #dde3dc;
     box-shadow: 0 16px 36px rgba(24, 33, 47, 0.08);
@@ -260,7 +320,7 @@
     color: #637083;
     font-size: clamp(1.05rem, 1.8vw, 1.22rem);
     line-height: 1.65;
-    margin: 0 0 0.65rem;
+    margin: 0 0 1rem;
     max-width: 48rem;
   }
 
@@ -270,16 +330,6 @@
     font-weight: 800;
     letter-spacing: 0;
     margin: 0 0 0.35rem;
-  }
-
-  .profile-cultural-note {
-    border-left: 3px solid #2f8f8a;
-    color: #637083;
-    font-size: 0.98rem;
-    line-height: 1.65;
-    margin: 0 0 1rem;
-    max-width: 46rem;
-    padding-left: 0.85rem;
   }
 
   .profile-actions {
@@ -366,59 +416,6 @@
     text-decoration: underline;
   }
 
-  .wenzhou-culture-band {
-    background:
-      linear-gradient(180deg, rgba(237, 247, 244, 0.78), rgba(255, 250, 245, 0.92)),
-      #f7f8f4;
-    border-color: #d6e6df;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .wenzhou-culture-band::before {
-    background: repeating-linear-gradient(90deg, rgba(15, 118, 110, 0.16) 0 3.5rem, transparent 3.5rem 4.25rem);
-    content: "";
-    height: 0.22rem;
-    left: 0;
-    opacity: 0.55;
-    position: absolute;
-    right: 0;
-    top: 0;
-  }
-
-  .wenzhou-culture-grid {
-    display: grid;
-    gap: 1rem;
-    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  }
-
-  .wenzhou-culture-card {
-    background: rgba(255, 255, 255, 0.9);
-    border: 1px solid #d8e5de;
-    border-radius: 8px;
-    box-shadow: 0 10px 24px rgba(24, 33, 47, 0.05);
-    padding: 1rem;
-  }
-
-  .wenzhou-culture-card__glyph {
-    color: #b6422c;
-    font-size: 1.25rem;
-    font-weight: 800;
-    line-height: 1.2;
-    margin: 0 0 0.6rem;
-  }
-
-  .wenzhou-culture-card h3 {
-    font-size: 1.05rem;
-    margin: 0 0 0.45rem;
-  }
-
-  .wenzhou-culture-card p:last-child {
-    color: #637083;
-    line-height: 1.6;
-    margin-bottom: 0;
-  }
-
   .ui-section {
     background: #f7f8f4;
     border: 1px solid #e8ece6;
@@ -482,6 +479,14 @@
       height: 2.4rem;
       right: 1rem;
       top: 1rem;
+    }
+
+    body {
+      background-attachment: scroll;
+    }
+
+    body::before {
+      display: none;
     }
 
     .timeline-list div {
