@@ -8,6 +8,8 @@ venue: "University Research Project"
 
 This project studies **efficient trace estimation of large matrices using matrix–vector queries** through randomized numerical linear algebra methods.
 
+It is part of my broader randomized algorithms work, including Summer 2026 research assistant work with **Swati Padmanabhan** on sketching, sampling, and scalable linear algebra.
+
 The work focuses on the problem where a matrix is **too large to compute or store explicitly**, but matrix–vector products can still be evaluated efficiently. In such settings, estimating quantities like the **matrix trace** becomes an important computational challenge.
 
 To address this, the project implements and analyzes **three variants of the Hutch++ algorithm**, a modern stochastic trace estimation method that significantly improves upon the classical Hutchinson estimator.

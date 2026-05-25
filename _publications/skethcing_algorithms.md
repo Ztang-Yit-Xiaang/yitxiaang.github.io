@@ -6,7 +6,9 @@ date: 2025-12-29
 venue: "Independent Study, University of Minnesota"
 ---
 
-This independent study investigates **randomized sketching and sampling techniques** for efficient computation in large-scale linear algebra and machine learning problems.
+This research direction investigates **randomized sketching and sampling techniques** for efficient computation in large-scale linear algebra and machine learning problems.
+
+The work began as an independent study and now connects to my Summer 2026 research assistant work with **Swati Padmanabhan** on randomized algorithms and scalable numerical linear algebra.
 
 The project focuses on algorithms that reduce computational complexity while preserving key matrix properties, enabling scalable solutions for high-dimensional datasets.
 

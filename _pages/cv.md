@@ -26,13 +26,30 @@ GPA: 3.75 / 4.3
 Research Experience
 ======
 
-**Independent Study — Sketching & Sampling Algorithms (Machine Learning Theory)**  
-University of Minnesota — Supervisor: Swati Padmanabhan  
-Jan 2026 – Present  
+**Research Assistant — Randomized Algorithms and Scalable Linear Algebra**<br>
+University of Minnesota — Supervisor: Swati Padmanabhan<br>
+Summer 2026 – Present
 
-- Studying randomized sketching and sampling methods for large-scale linear algebra and machine learning.  
-- Analyzing theoretical guarantees for regression, low-rank approximation, and norm preservation using probabilistic bounds.  
-- Implementing sketch-based algorithms in Python to evaluate accuracy–efficiency trade-offs on high-dimensional datasets.  
+- Studying randomized sketching and sampling methods for large-scale linear algebra and machine learning.
+- Analyzing theoretical guarantees for regression, low-rank approximation, and norm preservation using probabilistic bounds.
+- Implementing sketch-based algorithms in Python to evaluate accuracy–efficiency trade-offs on high-dimensional datasets.
+
+
+**Research Assistant — OSQP Method Translation into Torch**<br>
+University of Minnesota — Supervisor: Ju Sun<br>
+Summer 2026 – Present
+
+- Translating OSQP-style optimization machinery into Torch/PyTorch tensor code for nonconvex optimization research.
+- Studying how operator-splitting update steps can be represented in differentiable computational pipelines.
+- Building implementation notes and experiments that connect numerical optimization routines with modern ML software tools.
+
+
+**Independent Study — Sketching & Sampling Algorithms (Machine Learning Theory)**<br>
+University of Minnesota — Supervisor: Swati Padmanabhan<br>
+Jan 2026 – May 2026
+
+- Studied randomized sketching, sampling, and trace-estimation methods for scalable linear algebra.
+- Implemented baseline algorithms and experiments for regression, low-rank approximation, and matrix statistics.
 
 
 **Towards Tactile Intelligence: Inverse Neural Modeling and Magnetic Field Sensing for MIMMS**  

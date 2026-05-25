@@ -8,6 +8,8 @@ mathjax: true
 
 This project implements **randomized trace estimation algorithms** for large matrices using the **matrix–vector query model**.
 
+It is part of my broader randomized algorithms thread, including Summer 2026 research assistant work with **Swati Padmanabhan** on sketching, sampling, and scalable numerical linear algebra.
+
 In many large-scale problems, a matrix is too large to compute or store explicitly, but **matrix–vector products can still be evaluated efficiently**. This project explores how to estimate the **trace of such matrices** using randomized algorithms.
 
 The implementation focuses on **Hutch++**, a modern stochastic trace estimator that improves the classical Hutchinson method by combining **low-rank approximation and randomized probing**, reducing the required number of matrix–vector queries.

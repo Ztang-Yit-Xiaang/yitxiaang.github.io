@@ -24,6 +24,10 @@
           <span class="project-chip">Randomized algorithms</span>
           <span class="project-chip">Linear algebra</span>
           <span class="project-chip">Scalability</span>
+        {% elsif normalized_title contains "osqp" or normalized_title contains "torch" %}
+          <span class="project-chip">OSQP</span>
+          <span class="project-chip">Torch/PyTorch</span>
+          <span class="project-chip">Nonconvex optimization</span>
         {% elsif normalized_title contains "wenzhounese" %}
           <span class="project-chip">Language technology</span>
           <span class="project-chip">Input method</span>

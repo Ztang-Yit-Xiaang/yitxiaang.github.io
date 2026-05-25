@@ -8,7 +8,8 @@ author_profile: true
 <div class="research-intro">
   <p>
     My research interests lie in <strong>machine learning, optimization (convex and nonconvex), and randomized algorithms for large-scale data analysis</strong>.
-    I am particularly interested in connecting <strong>mathematical structure with sensing systems and large-scale computation</strong>.
+    I am particularly interested in connecting <strong>mathematical structure with sensing systems, scalable computation, and differentiable optimization software</strong>.
+    In Summer 2026, I am working as a research assistant on randomized algorithms with <strong>Swati Padmanabhan</strong> and on translating OSQP-style optimization machinery into <strong>Torch/PyTorch</strong> with <strong>Ju Sun</strong>.
   </p>
 </div>
 

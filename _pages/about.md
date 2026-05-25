@@ -17,8 +17,8 @@ redirect_from:
     <p class="profile-culture-mark">甌越 · 溫州話 · Language Technology</p>
     <h2>Ztang Yit Xiaang<br><span>Yixin Chen 陳奕昕</span></h2>
     <p class="profile-lede">
-      I build mathematical and data-driven systems for sensing, optimization,
-      scientific machine learning, and language technology.
+      I build mathematical and data-driven systems for randomized algorithms,
+      optimization, sensing, scientific machine learning, and language technology.
     </p>
 
     <div class="profile-actions">
@@ -31,8 +31,8 @@ redirect_from:
   <section class="ui-card-grid">
     <article class="ui-card">
       <p class="ui-card__label">Current Focus</p>
-      <h3>Magnetic Pose Estimation</h3>
-      <p>Inverse modeling for flexible magnets using sensor arrays and distributed dipole models.</p>
+      <h3>Summer Research Assistant</h3>
+      <p>Randomized algorithms with Swati Padmanabhan and Torch/PyTorch optimization work with Ju Sun.</p>
     </article>
 
     <article class="ui-card">
@@ -42,29 +42,29 @@ redirect_from:
     </article>
 
     <article class="ui-card">
-      <p class="ui-card__label">System Building</p>
-      <h3>Itinerary Optimization</h3>
-      <p>Weather-aware route planning with hotels, budgets, nature preferences, and map artifacts.</p>
+      <p class="ui-card__label">Optimization Thread</p>
+      <h3>OSQP Method in Torch</h3>
+      <p>Translating OSQP-style optimization machinery into differentiable tensor code for nonconvex experiments.</p>
     </article>
   </section>
 
   <section class="ui-section">
     <div class="ui-section__header">
       <p class="ui-kicker">Selected Work</p>
-      <h2>Projects with usable outputs</h2>
+      <h2>Current and selected projects</h2>
     </div>
 
     <div class="project-preview-grid">
       <article class="project-preview">
         <p class="ui-card__label">Optimization System</p>
-        <h3><a href="/portfolio/weather-aware-travel-itinerary-optimization">Weather-Aware Travel Itinerary Optimization</a></h3>
-        <p>Multi-day route planning with Gurobi, weather signals, hotel decisions, and interactive maps.</p>
+        <h3><a href="/portfolio/osqp-method-in-torch">OSQP Method Translation into Torch</a></h3>
+        <p>Active Summer 2026 research on implementing OSQP-style optimization steps in Torch/PyTorch.</p>
       </article>
 
       <article class="project-preview">
-        <p class="ui-card__label">Sensing System</p>
-        <h3><a href="/portfolio/magnetic-pose-estimation">Magnetic Pose Estimation</a></h3>
-        <p>Flexible magnet tracking from magnetic field measurements and nonlinear inverse models.</p>
+        <p class="ui-card__label">Randomized Algorithms</p>
+        <h3><a href="/portfolio/randomized-sketching">Randomized Matrix Sketching Algorithms</a></h3>
+        <p>Sketching, sampling, and trace-estimation work connected to Summer 2026 RA research.</p>
       </article>
 
       <article class="project-preview">
@@ -77,9 +77,9 @@ redirect_from:
 
   <section class="ui-section ui-section--compact">
     <div class="timeline-list">
+      <div><strong>2026</strong><span>Summer research assistant work with Swati Padmanabhan and Ju Sun.</span></div>
       <div><strong>2026</strong><span>Independent study in randomized matrix algorithms.</span></div>
       <div><strong>2025</strong><span>Teaching assistant at the University of Minnesota.</span></div>
-      <div><strong>2025</strong><span>Research intern on tactile intelligence and magnetic sensing.</span></div>
     </div>
   </section>
 
