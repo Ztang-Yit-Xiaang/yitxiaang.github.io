@@ -15,16 +15,34 @@
 <meta name="theme-color" content="#ffffff"/>
 
 <style>
+  :root {
+    --dash-surface: rgba(255, 253, 247, 0.94);
+    --dash-surface-muted: rgba(248, 244, 234, 0.88);
+    --dash-text: #1f2830;
+    --dash-muted: #6f7069;
+    --dash-border: rgba(164, 141, 105, 0.28);
+    --dash-rule: rgba(187, 165, 129, 0.24);
+    --dash-teal: #2f7773;
+    --dash-ink: #334241;
+    --dash-amber: #a8702e;
+    --dash-rose: #a85441;
+    --dash-cinnabar: #b45b3f;
+    --dash-river: #5f8f8a;
+    --ruian-paper: #fbf4e8;
+    --ruian-seal-faint: rgba(180, 91, 63, 0.12);
+    --dash-shadow: 0 18px 40px rgba(72, 58, 39, 0.1);
+  }
+
   html {
-    background: #fbfaf5;
+    background: var(--ruian-paper);
   }
 
   body {
-    background-color: #fbfaf5;
+    background-color: var(--ruian-paper);
     background-image:
-      linear-gradient(180deg, rgba(251, 250, 245, 0.3), rgba(251, 250, 245, 0.68) 58%, rgba(251, 250, 245, 0.92)),
-      radial-gradient(ellipse at 50% 12%, rgba(255, 255, 255, 0.84), rgba(255, 255, 255, 0.24) 42%, transparent 68%),
-      url("/images/themes/ruian-wenzhou-background.png");
+      radial-gradient(ellipse at 50% 15%, rgba(255, 252, 246, 0.9), rgba(255, 252, 246, 0.42) 42%, rgba(255, 252, 246, 0.08) 70%),
+      linear-gradient(180deg, rgba(251, 244, 232, 0.12), rgba(251, 244, 232, 0.52) 58%, rgba(251, 244, 232, 0.78)),
+      url("/images/themes/wenzhou-river-snacks-background.png");
     background-attachment: fixed;
     background-position: center top;
     background-repeat: no-repeat;
@@ -34,8 +52,8 @@
 
   body::before {
     background:
-      linear-gradient(90deg, rgba(251, 250, 245, 0.72), rgba(251, 250, 245, 0.15) 18%, rgba(251, 250, 245, 0.12) 82%, rgba(251, 250, 245, 0.72)),
-      linear-gradient(180deg, rgba(251, 250, 245, 0.08), rgba(251, 250, 245, 0.68));
+      linear-gradient(90deg, rgba(251, 244, 232, 0.56), rgba(251, 244, 232, 0.08) 18%, rgba(251, 244, 232, 0.08) 82%, rgba(251, 244, 232, 0.46)),
+      linear-gradient(180deg, rgba(251, 244, 232, 0.04), rgba(251, 244, 232, 0.42) 72%, rgba(251, 244, 232, 0.78));
     content: "";
     inset: 0;
     pointer-events: none;
@@ -52,13 +70,20 @@
 
   html[data-theme="dark"] {
     background: #252a26;
+    --dash-surface: rgba(37, 42, 38, 0.94);
+    --dash-surface-muted: rgba(43, 45, 39, 0.9);
+    --dash-border: rgba(207, 179, 132, 0.2);
+    --dash-rule: rgba(207, 179, 132, 0.16);
+    --dash-teal: #78b9ad;
+    --dash-cinnabar: #d28b6e;
   }
 
   html[data-theme="dark"] body {
     background-color: #252a26;
     background-image:
-      linear-gradient(180deg, rgba(37, 42, 38, 0.76), rgba(37, 42, 38, 0.88)),
-      url("/images/themes/ruian-wenzhou-background.png");
+      radial-gradient(ellipse at 50% 15%, rgba(37, 42, 38, 0.86), rgba(37, 42, 38, 0.66) 46%, rgba(37, 42, 38, 0.4) 72%),
+      linear-gradient(180deg, rgba(37, 42, 38, 0.62), rgba(37, 42, 38, 0.9)),
+      url("/images/themes/wenzhou-river-snacks-background.png");
   }
 
   html[data-theme="dark"] body::before {
@@ -450,6 +475,113 @@
     color: #637083;
   }
 
+  .directory-intro,
+  .blog-intro,
+  .project-accordion,
+  .blog-card,
+  .profile-hero,
+  .ui-card,
+  .project-preview,
+  .timeline-list div {
+    background: var(--dash-surface);
+    border-color: var(--dash-border);
+    box-shadow: var(--dash-shadow);
+  }
+
+  .ui-section {
+    background: var(--dash-surface-muted);
+    border-color: var(--dash-rule);
+  }
+
+  .project-scroll {
+    background: rgba(255, 253, 247, 0.86);
+    border-top-color: var(--dash-rule);
+  }
+
+  .artifact-frame {
+    background: rgba(238, 231, 215, 0.72);
+    border-top-color: var(--dash-border);
+  }
+
+  .project-accordion__title,
+  .blog-card__title a,
+  .project-preview h3 a {
+    color: var(--dash-text);
+  }
+
+  .project-accordion__preview,
+  .project-accordion__meta,
+  .blog-card__meta,
+  .blog-card__excerpt,
+  .directory-note,
+  .blog-note,
+  .profile-lede,
+  .ui-card p,
+  .project-preview p,
+  .timeline-list span {
+    color: var(--dash-muted);
+  }
+
+  .project-accordion summary::after,
+  .project-link:hover,
+  .blog-card__title a:hover,
+  .project-preview h3 a:hover,
+  .ui-card__label,
+  .ui-kicker,
+  .timeline-list strong {
+    color: var(--dash-teal);
+  }
+
+  .profile-hero {
+    background:
+      linear-gradient(135deg, rgba(95, 143, 138, 0.16), rgba(255, 253, 247, 0) 38%),
+      radial-gradient(ellipse at 92% 18%, var(--ruian-seal-faint) 0, transparent 28%),
+      linear-gradient(12deg, transparent 0 68%, rgba(168, 112, 46, 0.11) 68.4% 69.2%, transparent 69.6%),
+      repeating-linear-gradient(165deg, rgba(95, 143, 138, 0.09) 0 1px, transparent 1px 18px),
+      var(--dash-surface);
+  }
+
+  .profile-hero::after {
+    background: var(--dash-cinnabar);
+  }
+
+  .profile-hero h2 span {
+    color: var(--dash-muted);
+  }
+
+  .profile-culture-mark {
+    color: var(--dash-cinnabar);
+  }
+
+  .ui-button {
+    background: var(--dash-teal);
+    border-color: var(--dash-teal);
+  }
+
+  .ui-button:hover {
+    background: #24645f;
+    border-color: #24645f;
+  }
+
+  .ui-button--secondary,
+  .project-link {
+    background: var(--dash-surface);
+    border-color: var(--dash-border);
+    color: var(--dash-ink) !important;
+  }
+
+  .ui-button--secondary:hover {
+    background: rgba(247, 238, 222, 0.96);
+    border-color: rgba(164, 141, 105, 0.48);
+    color: var(--dash-teal) !important;
+  }
+
+  .project-chip {
+    background: rgba(239, 247, 244, 0.82);
+    border-color: rgba(95, 143, 138, 0.24);
+    color: var(--dash-teal);
+  }
+
   @media (max-width: 768px) {
     .project-accordion summary::after {
       position: static;
@@ -481,8 +613,8 @@
 
     body::before {
       background:
-        linear-gradient(180deg, rgba(251, 250, 245, 0.16), rgba(251, 250, 245, 0.82)),
-        linear-gradient(90deg, rgba(251, 250, 245, 0.58), rgba(251, 250, 245, 0.12) 50%, rgba(251, 250, 245, 0.58));
+        linear-gradient(180deg, rgba(251, 244, 232, 0.16), rgba(251, 244, 232, 0.86)),
+        linear-gradient(90deg, rgba(251, 244, 232, 0.54), rgba(251, 244, 232, 0.1) 50%, rgba(251, 244, 232, 0.5));
     }
 
     .timeline-list div {
