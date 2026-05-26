@@ -414,34 +414,92 @@ body::before {
 }
 
 html[data-theme="dark"] {
-  --dash-surface: rgba(37, 42, 38, 0.94);
-  --dash-surface-muted: rgba(43, 45, 39, 0.9);
-  --dash-border: rgba(207, 179, 132, 0.2);
-  --dash-rule: rgba(207, 179, 132, 0.16);
-  --dash-teal: #78b9ad;
-  --dash-cinnabar: #d28b6e;
-  --ruian-paper: #252a26;
-  --ruian-mist: #203830;
+  --dash-surface: rgba(24, 31, 29, 0.84);
+  --dash-surface-muted: rgba(29, 36, 33, 0.8);
+  --dash-text: #f6efe3;
+  --dash-muted: rgba(226, 216, 199, 0.76);
+  --dash-border: rgba(201, 151, 91, 0.28);
+  --dash-rule: rgba(201, 151, 91, 0.18);
+  --dash-teal: #85c7bb;
+  --dash-ink: #efe6d4;
+  --dash-amber: #d9a466;
+  --dash-rose: #d9967b;
+  --dash-cinnabar: #d58c6b;
+  --dash-river: #7fb3ad;
+  --ruian-paper: #111a1a;
+  --ruian-mist: #172523;
   --ruian-river-line: rgba(120, 185, 173, 0.12);
   --ruian-river-faint: rgba(120, 185, 173, 0.06);
   --ruian-seal-faint: rgba(210, 139, 110, 0.1);
-  --wz-glass: rgba(37, 42, 38, 0.82);
-  --wz-glass-strong: rgba(37, 42, 38, 0.9);
-  --wz-glass-soft: rgba(37, 42, 38, 0.72);
+  --wz-glass: rgba(23, 31, 29, 0.72);
+  --wz-glass-strong: rgba(21, 29, 27, 0.86);
+  --wz-glass-soft: rgba(18, 27, 26, 0.7);
   --wz-shadow: 0 14px 34px rgba(0, 0, 0, 0.22);
 }
 
 html[data-theme="dark"] body {
   background-image:
-    radial-gradient(ellipse at 50% 15%, rgba(37, 42, 38, 0.86), rgba(37, 42, 38, 0.66) 46%, rgba(37, 42, 38, 0.4) 72%),
-    linear-gradient(180deg, rgba(37, 42, 38, 0.62), rgba(37, 42, 38, 0.9)),
-    url("/images/themes/wenzhou-river-snacks-background.png");
+    radial-gradient(ellipse at 50% 16%, rgba(9, 18, 23, 0.22), rgba(9, 18, 23, 0.46) 46%, rgba(9, 18, 23, 0.72) 78%),
+    linear-gradient(180deg, rgba(8, 16, 18, 0.18), rgba(8, 16, 18, 0.62) 62%, rgba(8, 16, 18, 0.86)),
+    url("/images/themes/wenzhou-river-night-background.png");
 }
 
 html[data-theme="dark"] body::before {
   background:
-    linear-gradient(90deg, rgba(37, 42, 38, 0.78), rgba(37, 42, 38, 0.38) 18%, rgba(37, 42, 38, 0.38) 82%, rgba(37, 42, 38, 0.78)),
-    linear-gradient(180deg, rgba(37, 42, 38, 0.34), rgba(37, 42, 38, 0.78));
+    linear-gradient(90deg, rgba(8, 16, 18, 0.7), rgba(8, 16, 18, 0.24) 20%, rgba(8, 16, 18, 0.24) 80%, rgba(8, 16, 18, 0.68)),
+    linear-gradient(180deg, rgba(8, 16, 18, 0.18), rgba(8, 16, 18, 0.66));
+}
+
+html[data-theme="dark"] .masthead__inner-wrap {
+  background:
+    linear-gradient(180deg, rgba(246, 239, 227, 0.9), rgba(232, 223, 207, 0.82)),
+    linear-gradient(90deg, rgba(120, 185, 173, 0.1), rgba(213, 140, 107, 0.08), rgba(120, 185, 173, 0.1));
+  border-color: rgba(201, 151, 91, 0.36);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.34);
+}
+
+html[data-theme="dark"] .profile-dashboard,
+html[data-theme="dark"] .profile-hero h2,
+html[data-theme="dark"] .ui-card h3,
+html[data-theme="dark"] .project-preview h3 {
+  color: var(--dash-text);
+}
+
+html[data-theme="dark"] .profile-hero,
+html[data-theme="dark"] .ui-card,
+html[data-theme="dark"] .project-preview,
+html[data-theme="dark"] .timeline-list div {
+  background: var(--dash-surface);
+  border-color: var(--dash-border);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.24);
+}
+
+html[data-theme="dark"] .profile-hero {
+  background:
+    linear-gradient(135deg, rgba(120, 185, 173, 0.16), rgba(21, 29, 27, 0) 38%),
+    radial-gradient(ellipse at 92% 18%, rgba(213, 140, 107, 0.13) 0, transparent 28%),
+    linear-gradient(12deg, transparent 0 68%, rgba(217, 164, 102, 0.12) 68.4% 69.2%, transparent 69.6%),
+    repeating-linear-gradient(165deg, rgba(120, 185, 173, 0.11) 0 1px, transparent 1px 18px),
+    var(--dash-surface);
+}
+
+html[data-theme="dark"] .ui-section {
+  background: var(--dash-surface-muted);
+  border-color: var(--dash-rule);
+}
+
+html[data-theme="dark"] .ui-button--secondary,
+html[data-theme="dark"] .project-link {
+  background: rgba(18, 27, 26, 0.66);
+  border-color: var(--dash-border);
+  color: var(--dash-ink) !important;
+}
+
+html[data-theme="dark"] .page__footer {
+  background:
+    linear-gradient(180deg, rgba(14, 24, 25, 0.3), var(--wz-glass-soft)),
+    linear-gradient(90deg, rgba(120, 185, 173, 0.08), rgba(213, 140, 107, 0.09), rgba(120, 185, 173, 0.08));
+  color: rgba(239, 230, 212, 0.72);
 }
 
 .page__content iframe {
