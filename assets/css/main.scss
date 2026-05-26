@@ -414,8 +414,8 @@ body::before {
 }
 
 html[data-theme="dark"] {
-  --dash-surface: rgba(24, 31, 29, 0.84);
-  --dash-surface-muted: rgba(29, 36, 33, 0.8);
+  --dash-surface: rgba(24, 31, 29, 0.72);
+  --dash-surface-muted: rgba(29, 36, 33, 0.66);
   --dash-text: #f6efe3;
   --dash-muted: rgba(226, 216, 199, 0.76);
   --dash-border: rgba(201, 151, 91, 0.28);
@@ -431,23 +431,23 @@ html[data-theme="dark"] {
   --ruian-river-line: rgba(120, 185, 173, 0.12);
   --ruian-river-faint: rgba(120, 185, 173, 0.06);
   --ruian-seal-faint: rgba(210, 139, 110, 0.1);
-  --wz-glass: rgba(23, 31, 29, 0.72);
-  --wz-glass-strong: rgba(21, 29, 27, 0.86);
-  --wz-glass-soft: rgba(18, 27, 26, 0.7);
+  --wz-glass: rgba(23, 31, 29, 0.62);
+  --wz-glass-strong: rgba(21, 29, 27, 0.78);
+  --wz-glass-soft: rgba(18, 27, 26, 0.54);
   --wz-shadow: 0 14px 34px rgba(0, 0, 0, 0.22);
 }
 
 html[data-theme="dark"] body {
   background-image:
-    radial-gradient(ellipse at 50% 16%, rgba(9, 18, 23, 0.22), rgba(9, 18, 23, 0.46) 46%, rgba(9, 18, 23, 0.72) 78%),
-    linear-gradient(180deg, rgba(8, 16, 18, 0.18), rgba(8, 16, 18, 0.62) 62%, rgba(8, 16, 18, 0.86)),
+    radial-gradient(ellipse at 50% 16%, rgba(9, 18, 23, 0.04), rgba(9, 18, 23, 0.18) 48%, rgba(9, 18, 23, 0.42) 82%),
+    linear-gradient(180deg, rgba(8, 16, 18, 0.04), rgba(8, 16, 18, 0.24) 62%, rgba(8, 16, 18, 0.5)),
     url("/images/themes/wenzhou-river-night-background.png");
 }
 
 html[data-theme="dark"] body::before {
   background:
-    linear-gradient(90deg, rgba(8, 16, 18, 0.7), rgba(8, 16, 18, 0.24) 20%, rgba(8, 16, 18, 0.24) 80%, rgba(8, 16, 18, 0.68)),
-    linear-gradient(180deg, rgba(8, 16, 18, 0.18), rgba(8, 16, 18, 0.66));
+    linear-gradient(90deg, rgba(8, 16, 18, 0.4), rgba(8, 16, 18, 0.06) 20%, rgba(8, 16, 18, 0.06) 80%, rgba(8, 16, 18, 0.38)),
+    linear-gradient(180deg, rgba(8, 16, 18, 0.03), rgba(8, 16, 18, 0.28));
 }
 
 html[data-theme="dark"] .masthead__inner-wrap {
@@ -497,7 +497,7 @@ html[data-theme="dark"] .project-link {
 
 html[data-theme="dark"] .page__footer {
   background:
-    linear-gradient(180deg, rgba(14, 24, 25, 0.3), var(--wz-glass-soft)),
+    linear-gradient(180deg, rgba(14, 24, 25, 0.18), var(--wz-glass-soft)),
     linear-gradient(90deg, rgba(120, 185, 173, 0.08), rgba(213, 140, 107, 0.09), rgba(120, 185, 173, 0.08));
   color: rgba(239, 230, 212, 0.72);
 }
