@@ -749,6 +749,66 @@
     color: var(--dash-teal);
   }
 
+  .route-hero .route-actions {
+    margin-top: 1rem;
+  }
+
+  .route-preview-panel {
+    align-items: center;
+    background: var(--dash-surface);
+    border: 1px solid var(--dash-border);
+    border-radius: 8px;
+    box-shadow: var(--dash-shadow);
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: minmax(0, 0.85fr) minmax(280px, 1.15fr);
+    margin: 1.2rem 0;
+    overflow: hidden;
+    padding: clamp(1rem, 2vw, 1.25rem);
+  }
+
+  .route-preview-copy h3 {
+    font-size: clamp(1.35rem, 2.4vw, 1.8rem);
+    margin: 0 0 0.65rem;
+  }
+
+  .route-preview-copy p {
+    color: var(--dash-muted);
+    line-height: 1.65;
+  }
+
+  .route-preview-image {
+    display: block;
+    margin: 0;
+  }
+
+  .route-preview-image img,
+  .artifact-image {
+    border-radius: 8px;
+    display: block;
+    width: 100%;
+  }
+
+  .artifact-image {
+    border-top: 1px solid var(--dash-border);
+  }
+
+  .formula-panel {
+    background: var(--dash-surface);
+    border: 1px solid var(--dash-border);
+    border-radius: 8px;
+    margin-top: 1rem;
+    padding: 1rem;
+  }
+
+  .formula-panel p {
+    margin-bottom: 0.55rem;
+  }
+
+  .formula-panel p:last-child {
+    margin-bottom: 0;
+  }
+
   @media (max-width: 768px) {
     .masthead {
       top: 0.35rem;
@@ -805,6 +865,10 @@
     }
 
     .timeline-list div {
+      grid-template-columns: 1fr;
+    }
+
+    .route-preview-panel {
       grid-template-columns: 1fr;
     }
   }
