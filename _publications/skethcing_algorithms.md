@@ -17,6 +17,8 @@ Key topics explored include:
 - **Leverage score sampling** for efficient regression and matrix approximation  
 - **CountSketch and subspace embeddings** for dimensionality reduction  
 - **Hutch++ and randomized trace estimation methods** for fast matrix statistics  
+- **Leverage-score sampling experiments** with real benchmark datasets
+- **TurboQuant implementation notes** as part of the active Summer 2026 research thread
 - Applications of randomized numerical linear algebra in machine learning and data analysis
 
 The study combines theoretical analysis of probabilistic guarantees with practical implementation and experimentation in Python to evaluate the accuracy–efficiency trade-offs of sketch-based algorithms on large datasets.

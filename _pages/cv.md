@@ -35,11 +35,11 @@ Summer 2026 – Present
 - Implementing sketch-based algorithms in Python to evaluate accuracy–efficiency trade-offs on high-dimensional datasets.
 
 
-**Research Assistant — OSQP Method Translation into Torch**<br>
+**Research Assistant — PyGRANSO Torch OSQP Adapter**<br>
 University of Minnesota — Supervisor: Ju Sun<br>
 Summer 2026 – Present
 
-- Translating OSQP-style optimization machinery into Torch/PyTorch tensor code for nonconvex optimization research.
+- Working on a dense Torch OSQP reference adapter for PyGRANSO QP subproblems, with explicit backend policy, fallback behavior, and validation evidence.
 - Studying how operator-splitting update steps can be represented in differentiable computational pipelines.
 - Building implementation notes and experiments that connect numerical optimization routines with modern ML software tools.
 

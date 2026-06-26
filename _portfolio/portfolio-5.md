@@ -8,7 +8,7 @@ mathjax: true
 
 This project implements **randomized trace estimation algorithms** for large matrices using the **matrix–vector query model**.
 
-It is part of my broader randomized algorithms thread, including Summer 2026 research assistant work with **Swati Padmanabhan** on sketching, sampling, and scalable numerical linear algebra.
+It is part of my broader randomized algorithms thread, including Summer 2026 research assistant work with **Swati Padmanabhan** on sketching, leverage-score sampling, quantization-related methods, and scalable numerical linear algebra.
 
 In many large-scale problems, a matrix is too large to compute or store explicitly, but **matrix–vector products can still be evaluated efficiently**. This project explores how to estimate the **trace of such matrices** using randomized algorithms.
 
@@ -30,6 +30,7 @@ Main features include:
 - Construction of **matrix–vector oracle representations** for large matrices
 - Application to **triangle counting in large-scale graph datasets**
 - Performance experiments comparing different estimators
+- Connection to the newer leverage-score and TurboQuant experimental track
 
 This project demonstrates how **randomized numerical linear algebra** enables scalable analysis of large datasets where traditional matrix computations would be computationally expensive.
 

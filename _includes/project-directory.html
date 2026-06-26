@@ -12,22 +12,22 @@
       {% endif %}
       <div class="project-chip-row" aria-label="Project themes">
         {% assign normalized_title = post.title | downcase %}
-        {% if normalized_title contains "travel" or normalized_title contains "itinerary" %}
-          <span class="project-chip">Optimization</span>
+        {% if normalized_title contains "travel" or normalized_title contains "itinerary" or normalized_title contains "context-aware" %}
+          <span class="project-chip">Context-aware planning</span>
+          <span class="project-chip">Itinerary repair</span>
           <span class="project-chip">Decision dashboard</span>
-          <span class="project-chip">Interactive maps</span>
         {% elsif normalized_title contains "magnetic" %}
           <span class="project-chip">Sensing</span>
           <span class="project-chip">Inverse modeling</span>
           <span class="project-chip">Robotics</span>
-        {% elsif normalized_title contains "sketch" or normalized_title contains "hutch" %}
+        {% elsif normalized_title contains "sketch" or normalized_title contains "hutch" or normalized_title contains "turboquant" or normalized_title contains "leverage" %}
           <span class="project-chip">Randomized algorithms</span>
-          <span class="project-chip">Linear algebra</span>
-          <span class="project-chip">Scalability</span>
-        {% elsif normalized_title contains "osqp" or normalized_title contains "torch" %}
-          <span class="project-chip">OSQP</span>
-          <span class="project-chip">Torch/PyTorch</span>
-          <span class="project-chip">Nonconvex optimization</span>
+          <span class="project-chip">Sketching</span>
+          <span class="project-chip">Benchmarks</span>
+        {% elsif normalized_title contains "pygranso" or normalized_title contains "osqp" or normalized_title contains "torch" %}
+          <span class="project-chip">PyGRANSO</span>
+          <span class="project-chip">Torch</span>
+          <span class="project-chip">QP solver</span>
         {% elsif normalized_title contains "wenzhounese" %}
           <span class="project-chip">Language technology</span>
           <span class="project-chip">Input method</span>
@@ -36,6 +36,10 @@
           <span class="project-chip">Symbolic reasoning</span>
           <span class="project-chip">NLP</span>
           <span class="project-chip">Benchmarking</span>
+        {% elsif normalized_title contains "sparse pca" or normalized_title contains "gene expression" %}
+          <span class="project-chip">Statistical modeling</span>
+          <span class="project-chip">Bioinformatics</span>
+          <span class="project-chip">Interpretability</span>
         {% elsif normalized_title contains "facial" or normalized_title contains "attention" %}
           <span class="project-chip">Computer vision</span>
           <span class="project-chip">Interpretability</span>

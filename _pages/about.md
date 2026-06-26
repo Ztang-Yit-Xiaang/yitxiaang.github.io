@@ -32,7 +32,7 @@ redirect_from:
     <article class="ui-card">
       <p class="ui-card__label">Current Focus</p>
       <h3>Summer Research Assistant</h3>
-      <p>Randomized algorithms with Swati Padmanabhan and Torch/PyTorch optimization work with Ju Sun.</p>
+      <p>Randomized algorithms with Swati Padmanabhan and PyGRANSO Torch adapter work with Ju Sun.</p>
     </article>
 
     <article class="ui-card">
@@ -43,8 +43,8 @@ redirect_from:
 
     <article class="ui-card">
       <p class="ui-card__label">Optimization Thread</p>
-      <h3>OSQP Method in Torch</h3>
-      <p>Translating OSQP-style optimization machinery into differentiable tensor code for nonconvex experiments.</p>
+      <h3>PyGRANSO Torch Adapter</h3>
+      <p>Dense Torch OSQP reference work for PyGRANSO QP subproblems, with explicit backend policy and fallback behavior.</p>
     </article>
   </section>
 
@@ -57,14 +57,14 @@ redirect_from:
     <div class="project-preview-grid">
       <article class="project-preview">
         <p class="ui-card__label">Optimization System</p>
-        <h3><a href="/portfolio/osqp-method-in-torch">OSQP Method Translation into Torch</a></h3>
-        <p>Active Summer 2026 research on implementing OSQP-style optimization steps in Torch/PyTorch.</p>
+        <h3><a href="/portfolio/osqp-method-in-torch">PyGRANSO Torch OSQP Adapter</a></h3>
+        <p>Active Summer 2026 research on a dense Torch OSQP reference route for PyGRANSO.</p>
       </article>
 
       <article class="project-preview">
         <p class="ui-card__label">Randomized Algorithms</p>
-        <h3><a href="/portfolio/randomized-sketching">Randomized Matrix Sketching Algorithms</a></h3>
-        <p>Sketching, sampling, and trace-estimation work connected to Summer 2026 RA research.</p>
+        <h3><a href="/portfolio/randomized-sketching">Leverage Scores and TurboQuant</a></h3>
+        <p>Sketching, leverage-score benchmarks, Hutch++, and TurboQuant experiments connected to Summer 2026 RA research.</p>
       </article>
 
       <article class="project-preview">
@@ -72,12 +72,31 @@ redirect_from:
         <h3><a href="/portfolio/wenzhounese-input-method">Wenzhounese Input Method</a></h3>
         <p>Input tools and language technology for underrepresented Chinese language varieties.</p>
       </article>
+
+      <article class="project-preview">
+        <p class="ui-card__label">Planning System</p>
+        <h3><a href="/portfolio/weather-aware-travel-itinerary-optimization">Context-Aware Itinerary Optimization</a></h3>
+        <p>User-specific itinerary repair with hotels, weather, nature regions, evidence conflicts, and interactive dashboards.</p>
+      </article>
+
+      <article class="project-preview">
+        <p class="ui-card__label">Sensing System</p>
+        <h3><a href="/portfolio/magnetic-pose-estimation">Magnetic Pose Estimation</a></h3>
+        <p>Magnetic sensor-array modeling, visualization, and inverse methods for flexible magnets.</p>
+      </article>
+
+      <article class="project-preview">
+        <p class="ui-card__label">Statistical Modeling</p>
+        <h3><a href="/portfolio/sparse-pca-gene-expression">Sparse PCA for Gene Expression</a></h3>
+        <p>Interpretable dimensionality reduction for high-dimensional breast cancer gene expression data.</p>
+      </article>
     </div>
   </section>
 
   <section class="ui-section ui-section--compact">
     <div class="timeline-list">
       <div><strong>2026</strong><span>Summer research assistant work with Swati Padmanabhan and Ju Sun.</span></div>
+      <div><strong>2026</strong><span>Found a supervisor for the itinerary/context-aware planner project with Prof. Seongjin Choi.</span></div>
       <div><strong>2026</strong><span>Independent study in randomized matrix algorithms.</span></div>
       <div><strong>2025</strong><span>Teaching assistant at the University of Minnesota.</span></div>
     </div>
