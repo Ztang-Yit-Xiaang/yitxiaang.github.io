@@ -1020,12 +1020,33 @@ html[data-theme="dark"] .page__footer {
 
   body {
     background-attachment: scroll;
+    background-image:
+      radial-gradient(ellipse at 50% 12%, rgba(255, 252, 246, 0.78), rgba(255, 252, 246, 0.22) 48%, rgba(255, 252, 246, 0.04) 72%),
+      linear-gradient(180deg, rgba(251, 244, 232, 0.04), rgba(251, 244, 232, 0.34) 58%, rgba(251, 244, 232, 0.58)),
+      url("/images/themes/wenzhou-river-snacks-mobile.png");
+    background-position: center top;
+    background-size: cover;
   }
 
   body::before {
     background:
-      linear-gradient(180deg, rgba(251, 244, 232, 0.16), rgba(251, 244, 232, 0.86)),
-      linear-gradient(90deg, rgba(251, 244, 232, 0.54), rgba(251, 244, 232, 0.1) 50%, rgba(251, 244, 232, 0.5));
+      linear-gradient(180deg, rgba(251, 244, 232, 0.08), rgba(251, 244, 232, 0.58)),
+      linear-gradient(90deg, rgba(251, 244, 232, 0.34), rgba(251, 244, 232, 0.06) 50%, rgba(251, 244, 232, 0.3));
+  }
+
+  html[data-theme="dark"] body {
+    background-image:
+      radial-gradient(ellipse at 50% 12%, rgba(9, 18, 23, 0.02), rgba(9, 18, 23, 0.14) 48%, rgba(9, 18, 23, 0.34) 76%),
+      linear-gradient(180deg, rgba(8, 16, 18, 0.02), rgba(8, 16, 18, 0.16) 58%, rgba(8, 16, 18, 0.42)),
+      url("/images/themes/wenzhou-river-night-mobile.png");
+    background-position: center top;
+    background-size: cover;
+  }
+
+  html[data-theme="dark"] body::before {
+    background:
+      linear-gradient(90deg, rgba(8, 16, 18, 0.22), rgba(8, 16, 18, 0.02) 20%, rgba(8, 16, 18, 0.02) 80%, rgba(8, 16, 18, 0.2)),
+      linear-gradient(180deg, rgba(8, 16, 18, 0.02), rgba(8, 16, 18, 0.2));
   }
 
   .timeline-list div {
