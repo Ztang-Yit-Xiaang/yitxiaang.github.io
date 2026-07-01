@@ -7,9 +7,46 @@
 <link href="{% if site.atom_feed.path %}{{ site.atom_feed.path }}{% else %}{{ base_path }}/feed.xml{% endif %}" type="application/atom+xml" rel="alternate" title="{{ site.title }} Feed">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbf4e8">
 
 <script>
-  document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+  (function () {
+    var root = document.documentElement;
+    var themeSetting = "system";
+    var computedTheme = "light";
+    var themeColor = document.querySelector('meta[name="theme-color"]');
+
+    root.className = root.className.replace(/\bno-js\b/g, '') + ' js ';
+
+    try {
+      themeSetting = localStorage.getItem("theme") || "system";
+    } catch (error) {
+      themeSetting = "system";
+    }
+
+    if (themeSetting !== "dark" && themeSetting !== "light" && themeSetting !== "system") {
+      themeSetting = "system";
+    }
+
+    if (themeSetting === "system") {
+      computedTheme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    } else {
+      computedTheme = themeSetting;
+    }
+
+    if (computedTheme === "dark") {
+      root.setAttribute("data-theme", "dark");
+    } else {
+      root.removeAttribute("data-theme");
+    }
+
+    root.style.colorScheme = computedTheme;
+
+    if (themeColor) {
+      themeColor.setAttribute("content", computedTheme === "dark" ? "#111a1a" : "#fbf4e8");
+    }
+  })();
 </script>
 
 <!-- For all browsers -->

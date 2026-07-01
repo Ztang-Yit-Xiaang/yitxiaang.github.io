@@ -4,47 +4,74 @@
 
 // Determine the expected state of the theme toggle, which can be "dark", "light", or
 // "system". Default is "system".
+const themeMediaQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+const lightThemeColor = "#fbf4e8";
+const darkThemeColor = "#111a1a";
+
 let determineThemeSetting = () => {
-  let themeSetting = localStorage.getItem("theme");
+  let themeSetting = "system";
+  try {
+    themeSetting = localStorage.getItem("theme") || "system";
+  } catch (error) {
+    themeSetting = "system";
+  }
   return (themeSetting != "dark" && themeSetting != "light" && themeSetting != "system") ? "system" : themeSetting;
 };
 
 // Determine the computed theme, which can be "dark" or "light". If the theme setting is
 // "system", the computed theme is determined based on the user's system preference.
-let determineComputedTheme = () => {
-  let themeSetting = determineThemeSetting();
+let determineComputedTheme = (themeSetting) => {
+  themeSetting = themeSetting || determineThemeSetting();
   if (themeSetting != "system") {
     return themeSetting;
   }
-  return (userPref && userPref("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+  return (themeMediaQuery && themeMediaQuery.matches) ? "dark" : "light";
 };
 
-// detect OS/browser preference
-const browserPref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+let updateThemeColor = (theme) => {
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+  if (themeColor) {
+    themeColor.setAttribute("content", theme === "dark" ? darkThemeColor : lightThemeColor);
+  }
+};
+
+let updateThemeToggle = (theme, themeSetting) => {
+  const label = theme === "dark" ? "Switch to light theme" : "Switch to dark theme";
+  const modeLabel = themeSetting === "system" ? `${label} (currently following system preference)` : label;
+  $("#theme-icon")
+    .removeClass("fa-sun fa-moon")
+    .addClass(theme === "dark" ? "fa-moon" : "fa-sun")
+    .attr("title", modeLabel);
+  $("#theme-toggle a")
+    .attr("aria-label", modeLabel)
+    .attr("title", modeLabel);
+};
 
 // Set the theme on page load or when explicitly called
-let setTheme = (theme) => {
-  const use_theme =
-    theme ||
-    localStorage.getItem("theme") ||
-    $("html").attr("data-theme") ||
-    browserPref;
+let setTheme = (themeSetting) => {
+  const useThemeSetting = themeSetting || determineThemeSetting();
+  const computedTheme = determineComputedTheme(useThemeSetting);
 
-  if (use_theme === "dark") {
+  if (computedTheme === "dark") {
     $("html").attr("data-theme", "dark");
-    $("#theme-icon").removeClass("fa-sun").addClass("fa-moon");
-  } else if (use_theme === "light") {
+  } else {
     $("html").removeAttr("data-theme");
-    $("#theme-icon").removeClass("fa-moon").addClass("fa-sun");
   }
+
+  document.documentElement.style.colorScheme = computedTheme;
+  updateThemeColor(computedTheme);
+  updateThemeToggle(computedTheme, useThemeSetting);
 };
 
 // Toggle the theme manually
 var toggleTheme = () => {
-  const current_theme = $("html").attr("data-theme");
-  const new_theme = current_theme === "dark" ? "light" : "dark";
-  localStorage.setItem("theme", new_theme);
-  setTheme(new_theme);
+  const newTheme = determineComputedTheme() === "dark" ? "light" : "dark";
+  try {
+    localStorage.setItem("theme", newTheme);
+  } catch (error) {
+    // Keep the visible theme switch working even if storage is unavailable.
+  }
+  setTheme(newTheme);
 };
 
 /* ==========================================================================
@@ -92,12 +119,18 @@ $(document).ready(function () {
 
   // If the user hasn't chosen a theme, follow the OS preference
   setTheme();
-  window.matchMedia('(prefers-color-scheme: dark)')
-        .addEventListener("change", (e) => {
-          if (!localStorage.getItem("theme")) {
-            setTheme(e.matches ? "dark" : "light");
-          }
-        });
+  if (themeMediaQuery) {
+    const handleSystemThemeChange = () => {
+      if (determineThemeSetting() === "system") {
+        setTheme("system");
+      }
+    };
+    if (themeMediaQuery.addEventListener) {
+      themeMediaQuery.addEventListener("change", handleSystemThemeChange);
+    } else if (themeMediaQuery.addListener) {
+      themeMediaQuery.addListener(handleSystemThemeChange);
+    }
+  }
 
   // Enable the theme toggle
   $('#theme-toggle').on('click', toggleTheme);
